@@ -1,4 +1,4 @@
-"""Ablation: paired statistics and stall fits (Tables 13, 14 and 28)."""
+"""Ablation: paired statistics and stall fits (Tables 13, 14 and C.3)."""
 import os;HERE=os.path.dirname(os.path.abspath(__file__));REPO=os.path.dirname(HERE).replace(os.sep,'/')
 import csv,glob,re,itertools,numpy as np
 from scipy import stats

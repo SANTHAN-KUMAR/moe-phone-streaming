@@ -1,5 +1,14 @@
 # Changes to the manuscript
 
+## Version 5, 29 December 2026 (from version 4)
+Form only, to follow the guide for authors of the Journal of Systems Architecture. No result or number changed.
+- Appendices A to E moved to `supplementary_material.docx`. Their tables are now A.1, A.2, C.1, C.2, C.3 and D.1 (24 to 29 in version 4).
+- The article is 44 pages, the supplementary file 7.
+- Tables, figures and references are first cited in numerical order (changes in 4.4, 6.5 and the caption of Table 10).
+- Reference [3] gives the journal version; the preprint from which we quote is named in the entry.
+- New files: `highlights.docx`, `vitae.docx` (template). Figures are named `Figure_1` to `Figure_14`; Fig. 9 is also a vector PDF.
+- New placeholders: street address and PIN code, data link.
+
 ## Version 4, 29 December 2026 (from version 3, 27 December)
 No result of version 3 was changed. The changes add missing context, correct statements that no longer held, and complete the declarations.
 
@@ -10,7 +19,7 @@ No result of version 3 was changed. The changes add missing context, correct sta
 | 7.2, 10.4, Table 12 | Processor time: +16% holds for tokens 65 to 256; the whole run is +24%. Both are now given, also for page faults | `analysis/stats_head_to_head.py` |
 | 8.1 | The scripts had switched Doze off; "we did not record whether Doze was active" was misleading | `moe-phone/host/chain_night3.sh`, line 65 |
 | 2.1 | Not every token uses all dense weights: one row of the embedding table is read | arithmetic of Section 1 |
-| 6.2 | The appendix did not list all campaigns | Table 25 (new) |
+| 6.2 | The appendix did not list all campaigns | Table 25 (new; A.2 in version 5) |
 | 10.5 | "Newer versions might narrow the gap" is replaced by the measurement | `analysis/stats_v060.py` |
 
 **Added**

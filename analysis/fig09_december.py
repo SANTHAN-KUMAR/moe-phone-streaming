@@ -6,8 +6,8 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', 'results', 'december')
-OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, '..', 'paper', 'figures', 'fig09.png')
-plt.rcParams.update({'font.family': ['Arial', 'DejaVu Sans'], 'font.size': 8, 'axes.spines.top': False, 'axes.spines.right': False,
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, '..', 'paper', 'figures', 'Figure_9.png')
+plt.rcParams.update({'pdf.fonttype': 42, 'font.family': ['Arial', 'DejaVu Sans'], 'font.size': 8, 'axes.spines.top': False, 'axes.spines.right': False,
                      'axes.edgecolor': '#666', 'xtick.color': '#444', 'ytick.color': '#444'})
 BLUE, ORANGE, LIGHT = '#1a5aad', '#f47535', '#86b8f2'
 
@@ -46,4 +46,4 @@ h = [plt.Rectangle((0, 0), 1, 1, color=c) for c in (BLUE, ORANGE, LIGHT)]
 a.legend(h, ['Compute', 'I/O stall', 'Cache management'], ncol=3, frameon=False, loc='upper center', bbox_to_anchor=(.42, -.2), columnspacing=1.2, handlelength=1.2)
 from matplotlib.lines import Line2D
 b.legend([Line2D([], [], marker='o', color='#9ec9f7', ls='', ms=5, mew=0), Line2D([], [], marker='|', color=BLUE, ls='', ms=9, mew=2.6)], ['One round', 'Mean'], ncol=2, frameon=False, loc='upper center', bbox_to_anchor=(.5, -.2), handlelength=.8)
-fig.savefig(OUT, dpi=600, bbox_inches='tight', pad_inches=.03); print('wrote', OUT)
+fig.savefig(OUT, dpi=1000, bbox_inches='tight', pad_inches=.03); fig.savefig(OUT[:-4]+'.pdf', bbox_inches='tight', pad_inches=.03); print('wrote', OUT)

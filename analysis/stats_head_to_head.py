@@ -1,4 +1,4 @@
-"""Head-to-head comparison: paired statistics (Tables 11, 12 and 27)."""
+"""Head-to-head comparison: paired statistics (Tables 11, 12 and C.2)."""
 import os;HERE=os.path.dirname(os.path.abspath(__file__));REPO=os.path.dirname(HERE).replace(os.sep,'/')
 import csv,glob,re,sys,itertools,math
 import numpy as np
