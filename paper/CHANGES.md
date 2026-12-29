@@ -1,5 +1,26 @@
 # Changes to the manuscript
 
+## Version 6, 29 December 2026 (from version 5)
+Full check of the text against the raw data and the guide for authors. The main results are unchanged.
+
+**Corrected**
+| Where | Before | Now | Evidence |
+|---|---|---|---|
+| 7.7 | The trace gives 136 ms per token "summed over all operations", 103% of the compute term | 136 ms is a sum of medians. The sum is 199 ms, the whole decode time. The conclusion (the residual lies inside the operations) stands | `figures.py 11`, `moe-phone/gates/ceiling_ledger.py` |
+| 7.7 | Expert products take 54% | 54% of the typical cost; 48% without the wait for weights that the first product contains | same |
+| 7.6 | The 38 tokens with the fewest bytes stall for 10.8 ms with prefetch | 11.0 ms | `figures.py 10` |
+| 6.4 | Mean shell temperature of a repetition from 37.2 to 40.2 °C | 38.6 to 39.8 °C, at the end of the runs (37.2 to 40.2 was the range of single runs) | `verify_other.py` |
+| 7.10 | Five published results, median factor 2.8 | Four results bound by the disk, 2.8; a fifth 4.4 | `moe-phone/results/2026-09-16/external_validation_colibri.json` |
+
+**Added:** the cache sizes behind Table 8 and Fig. 5 (4.5); where the whole-run terms come from (Appendix C); the note on AI assistance in every figure
+caption, as the guide asks; the link to this public repository.
+
+**Figures:** all 14 are redrawn from the raw data by `analysis/figures.py` and supplied as vector files. Fig. 10 now shows one point (266 MiB, 128 ms) that the
+old axis cut off. Fig. 11a is labeled "typical time".
+
+**Checked against the raw data, no change:** Tables 4, 7, 8, 9, 11 to 16, 21, C.2, C.3 and D.1, and the statistics of Sections 6.4 and 7.1 to 7.8. All 51 arXiv
+references were matched by title and authors.
+
 ## Version 5, 29 December 2026 (from version 4)
 Form only, to follow the guide for authors of the Journal of Systems Architecture. No result or number changed.
 - Appendices A to E moved to `supplementary_material.docx`. Their tables are now A.1, A.2, C.1, C.2, C.3 and D.1 (24 to 29 in version 4).

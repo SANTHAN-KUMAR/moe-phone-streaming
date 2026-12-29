@@ -40,16 +40,18 @@ The binaries used in the paper are attached to the release [`engine-0027`](../..
 ## Recompute the numbers
 ```
 pip install -r requirements.txt
-python analysis/stats_head_to_head.py                    # Tables 11, 12, C.2
-python analysis/stats_ablation.py                        # Tables 13, 14, C.3
-python analysis/stats_v060.py                            # Section 7.9
-python analysis/replay_policies.py q 1000,2000,4000,5000 # Table 7
-python analysis/check_sizing_rule.py OLMoE-1B-7B-0924-q4_0   # Eq. (2) on one test model
-python analysis/fig09_december.py                        # Fig. 9
-python analysis/summarize_december.py results/december/bmoe_paper2_long_20261226_214517
-python moe-phone/gates/claims_check.py                   # September claims against their files
+python analysis/figures.py                    # all 14 figures (or: figures.py 7 9)
+python analysis/stats_head_to_head.py         # Tables 11, 12, C.2
+python analysis/stats_ablation.py             # Tables 13, 14, C.3
+python analysis/stats_v060.py                 # Section 7.9
+python analysis/replay_policies.py q 1000,2000,4000,5000   # Table 7
+python analysis/cross_model_sweep.py          # Table 8 and the data of Fig. 5
+python analysis/verify_september.py           # Sections 6.4, 7.1, 7.6, Table C.2
+python analysis/verify_december.py            # Sections 7.3 to 7.8, Tables 15, 16
+python analysis/verify_other.py               # Sections 3.2, 4.3, 4.6, 9.2, Tables 9, D.1
+python moe-phone/gates/claims_check.py        # September claims against their files
 ```
-Not every table and figure has its script here yet; see below.
+The `verify_` scripts print each number next to the value in the article (in brackets where it is given).
 
 ## Rules for changing the paper
 1. A number enters the paper only if a file in this repository gives it. Name the script or file in the commit message.
@@ -60,22 +62,20 @@ Not every table and figure has its script here yet; see below.
 ## Before submission to the Journal of Systems Architecture
 Checked against its [guide for authors](https://www.sciencedirect.com/journal/journal-of-systems-architecture/publish/guide-for-authors) on 29 December 2026:
 no page limit, single-column Word file, abstract at most 250 words (ours has 249), 1 to 7 keywords, appendix tables numbered by letter.
-- [ ] Yellow placeholders in the manuscript: authors, street address and PIN code, CRediT roles, data link.
+- [ ] Yellow placeholders in the manuscript: authors, street address and PIN code, CRediT roles.
 - [ ] `vitae.docx`: biography of at most 100 words and a photograph for each author.
-- [ ] Data: the journal requires a repository that it can open, with a link, or a reason why not.
-- [ ] Figures: line drawings are asked for at 1,000 dpi or as vector files. Only Fig. 9 meets this; the others are at about 600 dpi.
+- [x] Data: this repository is public and linked in "Data availability".
+- [x] Figures: all 14 are supplied as vector PDF with embedded fonts, and as PNG.
 - [ ] The declarations tool of the publisher, completed by the corresponding author.
 - [ ] The author list must be final: later changes need the editor's approval.
 
 ## Open points
 - [ ] Author list, affiliations and CRediT roles (highlighted in the manuscript).
 - [ ] Every author confirms the competing-interest, funding and AI-use statements.
-- [ ] Scripts still missing: Figs. 1–8 and 10–14, the sweep behind Table 8 and Fig. 5, and the pooled fits of Section 7.6.
-      They were written outside this repository; add them, or keep the wording of "Data availability" as it is.
 - [ ] `CMakeCache.txt` of the engine build, if the build machine still has it.
 - [ ] The comparison with release 0.60.0 rests on three rounds for its best setting. Six rounds with pinned threads for both would settle it.
 - [ ] Energy was not measured (no USB power meter).
-- [ ] Before making the repository public: check the license notes below and archive a release with a DOI.
+- [ ] Optional: archive a release on Zenodo, so that the data has a DOI to cite.
 
 ## Notes
 - The manuscript was rebuilt from the PDF of version 3, because its Word file was not at hand. A word-by-word comparison showed only the
