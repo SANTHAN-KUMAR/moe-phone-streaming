@@ -1,0 +1,5 @@
+binary=bmoe-i8mm-0026 md5=be978e3969ce1e363b7c5cf902c4d28a q4=17379988032 q8=32483932736
+=== FLOOR_dump 19:44:53 batt=85% wake_start=Dozing mem_ready=7089MiB waited=0s cooldown waited=270s status=2 shell_front_mC=42908
+exit=0 AFTER wake=Awake status=3 cap0=1401600 cap6=1248000 hw0=3321600 hw6=3801600 shell_front_mC=43514 ppl: 3.9774  nll: 1.38063  next-token hits: 2236/3258 (68.6%)  779.91 s ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted 
+=== FLOOR_self 19:59:37 batt=84% wake_start=Awake mem_ready=6714MiB waited=0s cooldown waited=30s status=2 shell_front_mC=42252
+exit=0 AFTER wake=Awake status=2 cap0=1747200 cap6=1651200 hw0=3321600 hw6=3801600 shell_front_mC=43483 ppl: 3.9774  nll: 1.38063  next-token hits: 2236/3258 (68.6%)  647.24 s ppl-kl: mean 0.000000  p99 0.000000  max 0.000000  flips 0/3258 (0.00%)  ref_tail_max 0.0386 ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted 

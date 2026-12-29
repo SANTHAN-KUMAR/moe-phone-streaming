@@ -1,0 +1,19 @@
+भारत में रेलवे के इतिहास पर एक विस्तृत निबंध हिंदी में लिखिए। इसमें इसकी शुरुआत, मुख्य पड़ाव, समाज और अर्थव्यवस्था पर प्रभाव तथा भविष्य की दिशा शामिल कीजिए।<think>
+Okay, I need to write a detailed essay in Hindi about the history of the Indian Railways. The user specified including the origin, major milestones, impact on society and economy, and future direction. Let me start by recalling what I know about Indian Railways.
+
+First, the origin. I remember that the first railway line in India was built by the British. It was between Bombay (now Mumbai) and Thane in 1853. But I should check the exact date and the company involved. Maybe it was the Great Indian Peninsula Railway? Also, the first train was pulled by a steam engine, and the journey took about 35 minutes. That's a key point.
+
+Next, major milestones. There's the construction of the first trans-continental railway, like the East India Railway connecting Calcutta to Delhi. Then the development of the railway network across the country, maybe the completion of the Konkan Railway in the 1990s. Also, the introduction of the first electric locomotive in 1925. Oh, and the introduction of the Shatabdi Express in the 1980s. These are important events.
+
+Impact on society and economy. The railways connected different parts of the country,
+
+generation: 256 tokens, 0.143 s/token (6.975 tok/s)
+compute: 93.3% CPU occupancy (0.5349 cpu-s/token over 4 threads), 156.12 major faults/token
+prefill: 153 tokens, 12.293 s (12.4 tok/s) | model load 15.678 s | TTFT 27.971 s
+mode: expert streaming, cache auto, dense anon, overlap
+moe-stream: read 35024.2 MiB (136.81 MiB/token), decode 0.143 s/token (compute 0.088 + cache mgmt 0.026 + flash I/O 0.184 s/token, 745 MiB/s)
+moe-cache: 85.9% hit, resident 4740.5 MiB, budget 4742 MiB (auto)
+moe-cache: 15380 evictions, 12693 re-reads (49.6/token) — bytes the cache had already paid for once
+moe-overlap: stall 0.029 s/token (flash reads overlapped with FFN compute)
+moe-waits: drain 0.000 s/token (inside compute), adopt 0.002 s/token (inside mgmt)
+moe-prefetch: 7269.2 MiB speculative, 1727/2861 experts useful (60%) [stale-gate]

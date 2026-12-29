@@ -1,0 +1,16 @@
+2026-12-25T22:48:32 batt=61% queued, waiting for smoke /data/local/tmp/moe-stream/bmoe_paper2_smoke_20261225_224535
+2026-12-25T22:53:28 batt=62% smoke passed
+2026-12-25T23:54:42 batt=45% ablation try=1 rc=0 
+2026-12-25T23:57:45 batt=44% queue 2: prompts and long
+2026-12-25T23:59:58 batt=44% prompts try=1 rc=3 REFUSED: only mem_ready=6232MiB waited=120s before the first run, need 6500MiB
+2026-12-26T00:00:23 batt=44% queue 2: prompts and long
+2026-12-26T00:38:40 batt=31% prompts try=1 rc=0 
+2026-12-26T00:57:37 batt=24% long try=1 rc=0 
+2026-12-26T00:57:37 batt=24% queue finished
+2026-12-26T21:22:48 batt=74% queue 3: long prompts, full set
+2026-12-26T21:25:05 batt=74% long try=1 rc=3 REFUSED: only mem_ready=4848MiB waited=120s before the first run, need 6000MiB
+2026-12-26T21:27:05 batt=73% queue 3: long prompts, full set
+2026-12-26T21:29:38 batt=73% long try=1 rc=3 REFUSED: only mem_ready=5102MiB waited=120s before the first run, need 6000MiB
+2026-12-26T21:45:17 batt=71% queue 3: long prompts, full set
+2026-12-26T22:27:00 batt=59% long try=1 rc=0 
+2026-12-26T22:27:00 batt=59% queue 3 finished

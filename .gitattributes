@@ -1,0 +1,13 @@
+# Raw results are evidence: never touch their bytes.
+results/**              -text
+moe-phone/results/**    -text
+# Files that run on the phone or in a Unix shell need LF.
+*.sh                    text eol=lf
+device/**               text eol=lf
+moe-phone/device/**     text eol=lf
+*.patch                 -text
+*.md                    text eol=lf
+*.py                    text eol=lf
+*.docx                  binary
+*.pdf                   binary
+*.png                   binary

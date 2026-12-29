@@ -1,0 +1,10 @@
+2026-09-18T23:11:49+05:30 waiting for chain_swapguard
+2026-09-18T23:13:51+05:30 waiting for chain_swapguard
+2026-09-18T23:43:23+05:30 M6 run 2 start
+2026-09-18T23:44:38+05:30 M6 run 2 exit 0 :: STATS variant=1 dispatches=5120 errors=0 map_errors=0 results in /run/media/santhankumar/New Volume/identifying-variation/moe-phone/results/2026-09-18/gx_m6_234323 
+2026-09-18T23:44:40+05:30 gx engine pushed: a0abe046a9819ad8
+2026-09-18T23:46:56+05:30 pulled /data/local/tmp/moe-stream/bmoe_gtier_smoke_20260918_2344/
+2026-09-18T23:46:56+05:30 latency gate: NOGO (0s) :: latency gate NOGO (criterion set 23:15 before the bench: device k=3 dispatch->wait host time <= ~0.6 ms, the CPU's time for the other 5 experts). M6 run 2 (gx_m6_234323, verdict PASS_WITH_DETECTOR), bench medians, Q4_0 down (42/48 layers):   variant 0 k=3: host 2.35 ms, device 1.39 ms; k=1: host 1.57, device 0.53   variant 1 k=3: host 3.00 ms, device 2.11 ms; k=1: host 1.85, device 0.88 Device time alone exceeds the budget 2-4x (the native-layout kernel runs ~3-8 GB/s on Adreno vs the CPU's ~23), and the host adds ~0.9 ms per dispatch. The A/B would measure a known slowdown; not run. Next: kernel throughput (layout, loads) and dispatch overhead (libgx e9cf1cc levers), then re-bench. 
+2026-09-18T23:46:56+05:30 smoke gate ok=0 ::  :: text_match base_reps1.out OK text_match stack_reps1.out OK 
+2026-09-18T23:46:56+05:30 A/B not run (smoke ok=0, latency gate=0)
+2026-09-18T23:46:57+05:30 phone restored

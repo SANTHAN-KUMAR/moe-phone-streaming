@@ -1,0 +1,228 @@
+# moe-phone patch for github.com/Helldez/BigMoeOnEdge @ 74ba18f, applied AFTER 0002-0008.
+# Two changes, both needed to run OUR engine on the Hexagon NPU:
+#   --attn-device NAME  put the attention weights (attn_q/k/v/output) on another ggml device via
+#                       llama.cpp's tensor_buft_overrides, while the routed experts keep streaming
+#                       into host memory and running on the CPU under --overlap. The output head
+#                       cannot move: it is Q6_K here and ggml-hexagon refuses ne[1] > 32768 anyway.
+#   bmoe_main()         the CLI as a shared library symbol, because the DSP session only opens inside
+#                       an app's own process (results/2026-09-17/npu_inprocess), so the app shim
+#                       dlsyms the engine instead of exec'ing it.
+# ===== engine (BigMoeOnEdge root) =====
+diff --git a/cli/CMakeLists.txt b/cli/CMakeLists.txt
+--- a/cli/CMakeLists.txt
++++ b/cli/CMakeLists.txt
+@@ -1,2 +1,9 @@
+ add_executable(bmoe-cli main.cpp)
+ target_link_libraries(bmoe-cli PRIVATE bmoe_core)
++
++# moe-phone: the same CLI as a shared library exporting bmoe_main(argc, argv), so an app process (the only
++# place the Hexagon NPU session opens) can run the engine in-process via dlsym instead of exec'ing it.
++set_property(TARGET bmoe_core PROPERTY POSITION_INDEPENDENT_CODE ON) # bmoe_core is static; a .so needs its objects PIC
++add_library(bmoe_entry SHARED main.cpp)
++target_link_libraries(bmoe_entry PRIVATE bmoe_core)
++set_target_properties(bmoe_entry PROPERTIES OUTPUT_NAME bmoe_entry)
+diff --git a/cli/main.cpp b/cli/main.cpp
+--- a/cli/main.cpp
++++ b/cli/main.cpp
+@@ -448,7 +448,9 @@
+         "      --cpu-mask HEX      pin the compute threadpool to these cores, strict (moe-phone)\n"
+         "      --io-cpu-mask HEX   pin the expert-read lanes to these cores (moe-phone)\n"
+         "      --ppl-batch N       with --ppl: N teacher-forced tokens per decode (prices a verify batch) (moe-phone)\n"
++        "      --attn-device N     run the attention matmuls on ggml device N (HTP0 / GPUOpenCL), experts stay streamed on CPU (moe-phone)\n"
+         "      --slot-arena        expert slices in never-released pool slots read via a MUL_MAT_ID pointer hook (moe-phone)\n"
++        "      --expert-resident-first  compute a layer's resident experts before the ones still being read (moe-phone)\n"
+         "      --defer-evict       batch evicted pages' release after each decode (moe-phone)\n"
+         "      --recycle-pages     move evicted experts' pages into the next miss (mremap) instead of re-faulting (moe-phone)\n"
+         "      --no-odirect        do not bypass the page cache for expert reads\n"
+@@ -592,7 +594,15 @@
+     }
+ }
+ 
++// moe-phone: the same entry point as a callable symbol. The Hexagon NPU session only opens inside an
++// app's own process, so the app shim (results/2026-09-17/npu_inprocess) dlsyms this instead of exec'ing.
++extern "C" int bmoe_main(int argc, char ** argv);
++
+ int main(int argc, char ** argv) {
++    return bmoe_main(argc, argv);
++}
++
++extern "C" int bmoe_main(int argc, char ** argv) {
+     RunConfig cfg;
+     std::string csv_path;
+     std::string route_trace_path;
+@@ -692,8 +702,12 @@
+             cfg.cpu_mask = std::strtoull(next("--cpu-mask"), nullptr, 16);
+         else if (a == "--ppl-batch")
+             cfg.ppl_batch = std::atoi(next("--ppl-batch"));
++        else if (a == "--attn-device")
++            cfg.attn_device = next("--attn-device");
+         else if (a == "--slot-arena")
+             cfg.moe.slot_arena = true;
++        else if (a == "--expert-resident-first")
++            cfg.moe.expert_resident_first = true;
+         else if (a == "--defer-evict")
+             cfg.moe.defer_evict = true;
+         else if (a == "--recycle-pages")
+diff --git a/core/include/bmoe/config.h b/core/include/bmoe/config.h
+--- a/core/include/bmoe/config.h
++++ b/core/include/bmoe/config.h
+@@ -83,6 +83,12 @@
+     // --defer-evict and --repack-experts (checked at init).
+     bool slot_arena = false;
+ 
++    // moe-phone: let the MUL_MAT_ID kernel compute a layer's already-resident experts BEFORE the ones
++    // still being read, instead of consuming them in ascending expert id. Needs the fork's
++    // ggml_cpu_set_expert_probe_hook. Lossless: only the order of the same sum changes, and the ready
++    // hook still blocks before any expert's bytes are read. Off by default.
++    bool expert_resident_first = false;
++
+ 
+     bool o_direct = true;     // bypass the page cache (O_DIRECT / FILE_FLAG_NO_BUFFERING)
+     bool load_all = false;    // debug/A-B: load ALL experts each token (full-sweep baseline)
+@@ -378,6 +384,14 @@
+     // Unpinned ggml workers migrate across the 15R's clusters and every barrier waits for the
+     // slowest one; see moe-phone/results/2026-09-17/decode_15r_pin.json.
+     uint64_t cpu_mask = 0;
++
++    // moe-phone: compute the ATTENTION matmuls (attn_q/k/v/output, Q4_0) on this ggml device -- "HTP0" for
++    // the Hexagon NPU, "GPUOpenCL" for the Adreno -- while the routed experts keep streaming into host
++    // memory and running on the CPU under --overlap. The expert FFN stays where the streaming engine can
++    // hide flash I/O behind it; only the dense attention block moves. Empty = everything on the CPU.
++    // The NPU session only opens inside an app process (results/2026-09-17/npu_inprocess), so this is
++    // meaningful when the engine is called in-process through the app shim.
++    std::string attn_device;
+     // moe-phone: decode width for --ppl (teacher-forced tokens per llama_decode, all logits). 0 = n_ctx.
+     // --ppl-batch N prices a speculative verify of N positions with real routing and a real cache.
+     int ppl_batch = 0;
+diff --git a/core/include/bmoe/session.h b/core/include/bmoe/session.h
+--- a/core/include/bmoe/session.h
++++ b/core/include/bmoe/session.h
+@@ -36,6 +36,7 @@
+     std::string model_path;
+     int n_threads = 4;
+     uint64_t cpu_mask = 0; // moe-phone: see RunConfig::cpu_mask
++    std::string attn_device;  // moe-phone: see RunConfig::attn_device
+     int n_ctx = 2048;
+     int n_batch = 512; // prefill chunk capacity; longer prompts are prefilled in n_batch slices
+     // Widest graph actually computed at once. 0 = follow n_batch. Sizing this down trades prefill
+diff --git a/core/src/engine/runtime.cpp b/core/src/engine/runtime.cpp
+--- a/core/src/engine/runtime.cpp
++++ b/core/src/engine/runtime.cpp
+@@ -11,6 +11,7 @@
+     sc.model_path = cfg.model_path;
+     sc.n_threads = cfg.n_threads;
+     sc.cpu_mask = cfg.cpu_mask;
++    sc.attn_device = cfg.attn_device;
+     sc.n_ctx = cfg.n_ctx;
+     sc.n_batch = cfg.ppl_batch > 0 ? cfg.ppl_batch : cfg.n_ctx; // moe-phone --ppl-batch; else one-batch prefill
+     sc.n_ubatch = cfg.n_ubatch; // 0 = follow n_batch; smaller trades prefill speed for memory
+diff --git a/core/src/engine/session.cpp b/core/src/engine/session.cpp
+--- a/core/src/engine/session.cpp
++++ b/core/src/engine/session.cpp
+@@ -5,6 +5,7 @@
+ #include "bmoe/version.h"
+ #include "bmoe/ngram_draft.h"
+ #include "ggml-cpu.h"
++#include "ggml-backend.h"
+ #include "chat_parse.h"
+ #include "thinking_control.h"
+ #include "../moe/router_hook.h"
+@@ -286,6 +287,7 @@
+     // both sources, because the verify half of the loop does not care who drafted.
+     std::unique_ptr<llama_context, void (*)(llama_context *)> ctx_dft{nullptr, llama_free};
+     ggml_threadpool_t threadpool = nullptr; // moe-phone --cpu-mask: pinned compute pool, freed after the contexts
++    ggml_backend_t attn_backend = nullptr; // moe-phone --attn-device: owns the buffers the weights live in
+     common_speculative_ptr mtp;
+     // Serves both roles on the speculative path, never both at once: a prefill chunk (up to
+     // n_batch tokens, logits on the last) and a verify pass (1 + draft_max tokens, logits on all).
+@@ -378,6 +380,8 @@
+         if (threadpool) ggml_threadpool_free(threadpool);
+         hook.reset();
+         model.reset();
++        // after the model, because its weight buffers were allocated from this backend's buffer type
++        if (attn_backend) ggml_backend_free(attn_backend);
+         mapping_placeholders.release();
+         if (backend_inited) llama_backend_free();
+     }
+@@ -619,6 +623,40 @@
+     mparams.load_mode = LLAMA_LOAD_MODE_MMAP;
+     mparams.use_extra_bufts = false;
+     mparams.n_gpu_layers = 0;
++    // moe-phone --attn-device: send only the attention weights to another ggml device. Kept in a static
++    // vector because llama.cpp reads this array during llama_model_load_from_file.
++    static std::vector<llama_model_tensor_buft_override> bmoe_attn_overrides;
++    if (!cfg.attn_device.empty()) {
++        ggml_backend_dev_t adev = ggml_backend_dev_by_name(cfg.attn_device.c_str());
++        if (!adev) {
++            return fail("--attn-device " + cfg.attn_device + ": no such ggml device (devices are listed by "
++                        "llama-bench --list-devices; HTP0 needs an app process)");
++        }
++        // The device's backend must be initialised BEFORE its buffer type is used: ggml-opencl builds
++        // the context that its buffer type reads only at device init, so allocating weights into that
++        // buft first dereferences null inside ggml_backend_opencl_buffer_type_get_alignment (measured:
++        // SIGSEGV at model load, fault addr 0x60, results/2026-09-18/bmoe_attn_ab GPU arm). The backend
++        // is kept for the session's lifetime because the weight buffers belong to it.
++        im.attn_backend = ggml_backend_dev_init(adev, nullptr);
++        if (!im.attn_backend) {
++            return fail("--attn-device " + cfg.attn_device + ": the device exists but its backend failed "
++                        "to initialise (for HTP0 this is the FastRPC session: it only opens inside an "
++                        "app process)");
++        }
++        ggml_backend_buffer_type_t abuft = ggml_backend_dev_buffer_type(adev);
++        if (!abuft) {
++            return fail("--attn-device " + cfg.attn_device + ": no buffer type for this device");
++        }
++        static const char * pats[] = { "attn_q.weight", "attn_k.weight", "attn_v.weight", "attn_output.weight" };
++        bmoe_attn_overrides.clear();
++        for (const char * p : pats) {
++            bmoe_attn_overrides.push_back({ p, abuft });
++        }
++        bmoe_attn_overrides.push_back({ nullptr, nullptr });
++        mparams.tensor_buft_overrides = bmoe_attn_overrides.data();
++        std::fprintf(stderr, "bmoe: attention weights -> %s (%s)\n", cfg.attn_device.c_str(),
++                     ggml_backend_buft_name(abuft));
++    }
+     // The nextn/MTP block is skipped at load unless asked for: llama.cpp marks its tensors
+     // TENSOR_SKIP by default, and only --mtp builds a graph over them. n_layer_nextn comes from
+     // the gguf metadata either way, so the "this model has no trained head" check below is
+@@ -897,6 +935,12 @@
+             // one entry's alias list so the bytes are still read and allocated exactly once.
+             std::vector<DenseTensorRef> dense, rows;
+             std::unordered_map<uint64_t, size_t> dense_at; // (shard, file offset) -> index in `dense`
++            // moe-phone --attn-device: a tensor the loader put in a non-host buffer (HTP/OpenCL) is owned
++            // by that backend. The dense policies below rebind tensor->data to host memory, which for a
++            // device-resident tensor would hand the backend a pointer into our anon arena and read garbage.
++            // Such tensors are not dense-policy candidates at all; they are counted, not silently dropped.
++            size_t n_device_resident = 0;
++            std::string device_resident_names;
+             for (ggml_tensor * t : im.hook->captured_weight_objects()) {
+                 if (!t) continue;
+                 const std::string name = t->name;
+@@ -904,6 +948,15 @@
+                 auto off = offs.off_by_name.find(name);
+                 auto sz = offs.size_by_name.find(name);
+                 if (off == offs.off_by_name.end() || sz == offs.size_by_name.end()) continue; // not a file tensor
++                // The check must come AFTER the file-tensor test, or it also counts the graph's own
++                // activations, which live in the device's compute buffer and were never dense
++                // candidates: counting them reported 435 "device-resident weights" for a placement that
++                // moved 192.
++                if (t->buffer && !ggml_backend_buffer_is_host(t->buffer)) {
++                    if (n_device_resident < 6) device_resident_names += std::string(" ") + name;
++                    ++n_device_resident;
++                    continue;
++                }
+                 const int file_idx = offs.file_by_name.at(name);
+                 const uint64_t key = ((uint64_t) (uint32_t) file_idx << 48) ^ off->second;
+                 auto seen = dense_at.find(key);
+@@ -922,6 +975,11 @@
+                 // qualified as row-gathered; the guard costs nothing and keeps that coupling explicit.
+                 if (row_names.count(name)) rows.push_back(d);
+             }
++            if (n_device_resident)
++                std::fprintf(stderr, "bmoe: %zu file-backed weight tensors live in a non-host buffer "
++                             "(--attn-device %s) and are excluded from every dense-weight policy; "
++                             "first:%s\n", n_device_resident, cfg.attn_device.c_str(),
++                             device_resident_names.c_str());
+             for (const DenseTensorRef & d : dense)
+                 if (!d.aliases.empty())
+                     std::fprintf(stderr, "bmoe: '%s' is bound %zu times over one range (tied head) — all rebound\n",

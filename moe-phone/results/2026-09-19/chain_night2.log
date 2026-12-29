@@ -1,0 +1,56 @@
+2026-09-19T00:34:01+05:30 start; waiting for the phone lock
+2026-09-19T00:38:02+05:30 pinprobe: 
+2026-09-19T00:40:40+05:30 stopped: adb lost at ~00:38 (device offline during the pinprobe push; 5555 refused afterwards); pinprobe did not run
+2026-09-19T00:41:16+05:30 start; waiting for adb (lost at ~00:38)
+2026-09-19T01:25:26+05:30 adb back: uptime=[13064.06 36311.17] boot=[1  ]
+2026-09-19T01:25:26+05:30 waiting for the phone lock
+2026-09-19T01:25:48+05:30 pinprobe: BW kgsl_GBps=62.93 malloc_GBps=61.74 ratio=1.019 (medians of 5; runs kgsl: 58.96 62.93 64.07 63.32 4.25 malloc: 62.18 63.21 61.74 58.40 54.44) REREAD kgsl_majflt=0 kgsl_s=0.033 malloc_majflt=196608 malloc_s=0.919 VERDICT BUILD (a: bw ratio 1.019 >= 0.95 -> 1; b: control malloc majflt 196608 > 1000 -> 1, kgsl 0 < 1% -> 1) sink=0 
+2026-09-19T01:26:48+05:30 gx window: gx run_phone_m6 01:26:04
+2026-09-19T01:28:49+05:30 gx window closed after 2 min (lock now: '')
+2026-09-19T01:31:55+05:30 pulled /data/local/tmp/moe-stream/bmoe_kgsl_smoke_20260919_0128/
+2026-09-19T01:31:55+05:30 kgsl smoke ok=1 :: generation: 64 tokens, 0.183 s/token (5.477 tok/s) generation: 64 tokens, 0.156 s/token (6.409 tok/s) bmoe: slot-arena: slots 5408 reused 24497 blocks 169 (kgsl), kgsl 4605 MiB bmoe: slot-arena: slots 5408 reused 24497 blocks 169 (kgsl), kgsl 4605 MiB 
+2026-09-19T01:31:55+05:30 kgsl A/B start
+2026-09-19T01:32:54+05:30 [night3] start: waiting for the kgsl A/B
+2026-09-19T01:36:16+05:30 [night3] start (0022 engine): waiting for the kgsl A/B
+2026-09-19T02:08:28+05:30 [night3] kgsl A/B ended without DONE (/data/local/tmp/moe-stream/bmoe_kgsl_ab_20260919_0131/)
+2026-09-19T02:08:29+05:30 [night3] kgsl A/B pulled: /run/media/santhankumar/New Volume/identifying-variation/moe-phone/results/2026-09-19/bmoe_kgsl/bmoe_kgsl_ab_20260919_0131
+2026-09-19T02:23:32+05:30 [night3] gx window: no gx run within 15 min
+2026-09-19T02:23:33+05:30 [night3] gtier variant 1 (GTIER_VARIANT file: present)
+2026-09-19T02:28:09+05:30 [night3] pulled /data/local/tmp/moe-stream/bmoe_gtier_smoke_20260919_0223/
+2026-09-19T02:28:09+05:30 [night3] gtier smoke ok=0 dev= risk= :: generation: 64 tokens, 0.220 s/token (4.546 tok/s) 
+2026-09-19T02:28:14+05:30 [night3] phone restored
+2026-09-19T02:29:25+05:30 [night3] [tier] start (script fixed: --gpu-spin-wait 1)
+2026-09-19T02:35:30+05:30 [night3] pulled /data/local/tmp/moe-stream/bmoe_gtier_smoke_20260919_0229/
+2026-09-19T02:35:30+05:30 [night3] [tier] smoke ok=1 variant=1 dev=2845 risk=0 :: generation: 64 tokens, 0.279 s/token (3.580 tok/s) generation: 64 tokens, 0.155 s/token (6.434 tok/s) 
+2026-09-19T02:35:30+05:30 [night3] [tier] A/B start
+2026-09-19T03:00:09+05:30 [night3] [cap8] waiting for the cap-3 tier chain (CHAIN_TIER_DONE)
+2026-09-19T04:37:19+05:30 [night3] pulled /data/local/tmp/moe-stream/bmoe_gtier_ab_20260919_0235/
+2026-09-19T04:37:19+05:30 [night3] [tier] A/B pulled: /run/media/santhankumar/New Volume/identifying-variation/moe-phone/results/2026-09-19/bmoe_gtier/bmoe_gtier_ab_20260919_0235
+2026-09-19T04:37:23+05:30 [night3] phone restored
+2026-09-19T04:44:28+05:30 [night3] [awake] start
+2026-09-19T04:47:32+05:30 [night3] pulled /data/local/tmp/moe-stream/bmoe_gtier_smoke_20260919_0444/
+2026-09-19T04:47:32+05:30 [night3] [awake] smoke ok=1 dev=2978 risk=0 :: generation: 64 tokens, 0.162 s/token (6.167 tok/s) generation: 64 tokens, 0.179 s/token (5.572 tok/s)  :: host ms: overflow map 16.2 unmap 22.0 promotion 23.9
+2026-09-19T04:47:32+05:30 [night3] [awake] A/B start (battery 55%)
+2026-09-19T05:39:40+05:30 [night3] pulled /data/local/tmp/moe-stream/bmoe_gtier_ab_20260919_0447/
+2026-09-19T05:39:40+05:30 [night3] [awake] A/B pulled: /run/media/santhankumar/New Volume/identifying-variation/moe-phone/results/2026-09-19/bmoe_gtier/bmoe_gtier_ab_20260919_0447
+2026-09-19T05:39:46+05:30 [night3] phone restored
+2026-09-19T08:29:07+05:30 [night3] [v4] start: waiting for the gx v4 bench (lock appears within 10 min, then clears)
+2026-09-19T08:30:07+05:30 [night3] [v4] gx window over; waiting up to 10 min for GTIER_VARIANT2
+2026-09-19T08:30:37+05:30 [night3] [v4] variant 4
+2026-09-19T08:33:41+05:30 [night3] pulled /data/local/tmp/moe-stream/bmoe_gtier_smoke_20260919_0830/
+2026-09-19T08:33:41+05:30 [night3] [v4] smoke ok=1 dev=2983 risk=0 :: generation: 64 tokens, 0.143 s/token (7.009 tok/s) generation: 64 tokens, 0.178 s/token (5.612 tok/s)  :: host ms: overflow map 26.5 unmap 26.1 promotion 21.4
+2026-09-19T08:33:41+05:30 [night3] [v4] A/B start (battery 39%)
+2026-09-19T08:33:50+05:30 [night3] [arena3] waiting for CHAIN_V4_DONE
+2026-09-19T08:36:05+05:30 [night3] [arena3] waiting for CHAIN_V4_DONE
+2026-09-19T08:38:30+05:30 [night3] [arena3] waiting for CHAIN_V4_DONE
+2026-09-19T08:44:32+05:30 [night3] [arena3] repack_bench:   mWakefulness=Awake RESULT shape=gate_up k=2048 rows=768 experts=8 generic_ms=0.3542 repacked_ms=0.2113 ratio=0.596 generic_GBps=20.0 repacked_GBps=33.5 max_abs_diff=1.19e-06 max_abs_out=3.53 RESULT shape=down k=768 rows=2048 experts=8 generic_ms=0.2657 repacked_ms=0.2088 ratio=0.786 generic_GBps=26.6 repacked_GBps=33.9 max_abs_diff=4.77e-07 max_abs_out=2.26 VERDICT BUILD (ratios gate_up 0.596 down 0.786; build iff both <= 0.8, dead iff both >= 0.95)   mWakefulness=Awake 
+2026-09-19T08:47:34+05:30 [night3] pulled /data/local/tmp/moe-stream/bmoe_repack_smoke_20260919_0844/
+2026-09-19T08:47:34+05:30 [night3] [repack] smoke ok=0 :: generation: 64 tokens, 0.209 s/token (4.777 tok/s) generation: 64 tokens, 0.218 s/token (4.592 tok/s) 
+2026-09-19T08:47:34+05:30 [night3] [repack] A/B not started (smoke ok=0, battery 40%)
+2026-09-19T08:51:21+05:30 [night3] pulled /data/local/tmp/moe-stream/bmoe_arena3_smoke_20260919_0847/
+2026-09-19T08:51:21+05:30 [night3] [arena3] smoke ok=1 :: generation: 64 tokens, 0.184 s/token (5.449 tok/s) generation: 64 tokens, 0.184 s/token (5.448 tok/s)  :: bmoe: slot-arena: slots 6112 reused 21481 blocks 191, kgsl 0 MiB
+bmoe: slot-arena: slots 6112 reused 21481 blocks 191, kgsl 0 MiB
+2026-09-19T08:51:22+05:30 [night3] [arena3] A/B start (battery 41%)
+2026-09-19T08:57:06+05:30 [night3] [prerepack] waiting for the arena3 A/B on the phone to finish
+2026-09-19T09:07:10+05:30 [night3] [h2h] waiting for CHAIN_PREREPACK_DONE
+2026-09-19T09:20:14+05:30 [agent] user asked to stop testing after the running arena3 A/B: chain_prerepack and chain_h2h cancelled before starting (no conversion, no repack A/B, no head-to-head run)

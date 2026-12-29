@@ -1,0 +1,265 @@
+diff --git a/ggml/include/ggml-cpu.h b/ggml/include/ggml-cpu.h
+index 98b4f28..682e62d 100644
+--- a/ggml/include/ggml-cpu.h
++++ b/ggml/include/ggml-cpu.h
+@@ -150,6 +150,39 @@ extern "C" {
+     // Process-global registration; pass NULL to unregister. Not thread-safe with
+     // respect to concurrent graph computation - register before compute starts.
+     GGML_BACKEND_API void ggml_cpu_set_expert_ready_hook(ggml_cpu_expert_ready_hook_t hook, void * user_data);
++    // moe-phone: optional expert data indirection for MUL_MAT_ID. Returns the address of expert `expert`'s
++    // weights in src0 (NULL = use src0->data + expert * nb[2]). Called after the ready hook, per thread.
++    typedef const char * (*ggml_cpu_expert_data_hook_t)(const struct ggml_tensor * src0, int expert, void * user_data);
++    GGML_BACKEND_API void ggml_cpu_set_expert_data_hook(ggml_cpu_expert_data_hook_t hook, void * user_data);
++
++    // moe-phone: non-blocking residency query. mul_mat_id consumes a layer's selected experts in
++    // ASCENDING EXPERT ID, and the ready hook blocks on each in turn, so one expert still in flight
++    // stalls the layer even when every other selected expert is already in memory. With this hook set,
++    // each thread computes the experts this returns true for FIRST and the rest afterwards, which gives
++    // the reads still in flight the resident experts' compute time to land. It must not block, and it is
++    // allowed to be wrong in either direction: a false negative only costs ordering, and a false
++    // positive is caught by the ready hook, which still blocks before any bytes are read.
++    typedef bool (*ggml_cpu_expert_probe_hook_t)(const struct ggml_tensor * src0, int expert, void * user_data);
++    GGML_BACKEND_API void ggml_cpu_set_expert_probe_hook(ggml_cpu_expert_probe_hook_t hook, void * user_data);
++
++    // moe-phone (GPU expert path): per-op split of MUL_MAT_ID between the CPU and an external device.
++    // begin: called ONCE per MUL_MAT_ID by thread 0, after the id rows are grouped and BEFORE the barrier
++    //   that releases the other threads. It may set skip[e] = 1 for experts the external device will
++    //   compute (skip has n_as entries, zeroed on entry) and must then make those experts' dst rows safe
++    //   to read (e.g. zero-fill). Returns true if it skipped anything.
++    // end: called by thread 0 after its own share of the op, only if begin returned true; it must leave
++    //   the skipped experts' dst rows complete. It writes rows no CPU thread writes, so no barrier is needed.
++    typedef bool (*ggml_cpu_mmid_begin_hook_t)(const struct ggml_tensor * dst, unsigned char * skip, int n_as, void * user_data);
++    typedef void (*ggml_cpu_mmid_end_hook_t)(const struct ggml_tensor * dst, void * user_data);
++    GGML_BACKEND_API void ggml_cpu_set_mmid_split_hooks(ggml_cpu_mmid_begin_hook_t begin, ggml_cpu_mmid_end_hook_t end, void * user_data);
++
++    // moe-phone: repacked (interleaved, i8mm/dotprod/AVX2) kernels for expert tensors whose data an
++    // external engine streams in. bind tags the tensor for the repacked MUL_MAT_ID kernel (false if
++    // the type/shape has no repacked form); slice repacks ONE expert's raw bytes in place at `slice`
++    // (same size in, same size out) and must run before those bytes are computed.
++    GGML_BACKEND_API bool ggml_cpu_repack_bind_tensor(struct ggml_tensor * t);
++    GGML_BACKEND_API bool ggml_cpu_repack_is_bound(const struct ggml_tensor * t);
++    GGML_BACKEND_API bool ggml_cpu_repack_slice(const struct ggml_tensor * t, void * slice, size_t nbytes);
+ 
+     GGML_BACKEND_API void ggml_cpu_fp32_to_fp32(const float *,       float *, int64_t);
+     GGML_BACKEND_API void ggml_cpu_fp32_to_i32 (const float *,     int32_t *, int64_t);
+diff --git a/ggml/src/ggml-cpu/ggml-cpu.c b/ggml/src/ggml-cpu/ggml-cpu.c
+index 6c2b929..1ffb542 100644
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -59,12 +59,53 @@
+ // Lets an external expert-streaming engine block until an expert's weights are resident.
+ static ggml_cpu_expert_ready_hook_t g_expert_ready_hook      = NULL;
+ static void *                       g_expert_ready_hook_data = NULL;
++static ggml_cpu_expert_data_hook_t  g_expert_data_hook       = NULL; // moe-phone
++static void *                       g_expert_data_hook_data  = NULL;
++void ggml_cpu_set_expert_data_hook(ggml_cpu_expert_data_hook_t hook, void * user_data) {
++    g_expert_data_hook      = hook;
++    g_expert_data_hook_data = user_data;
++}
+ 
+ void ggml_cpu_set_expert_ready_hook(ggml_cpu_expert_ready_hook_t hook, void * user_data) {
+     g_expert_ready_hook      = hook;
+     g_expert_ready_hook_data = user_data;
+ }
+ 
++static ggml_cpu_expert_probe_hook_t g_expert_probe_hook      = NULL; // moe-phone
++// moe-phone: MUL_MAT_ID split hooks (see ggml-cpu.h). The skip mask is process-global: graph nodes run one
++// at a time across the threadpool, begin writes it on thread 0 before the op's barrier, every thread reads it
++// after, so one buffer serves every MUL_MAT_ID in turn.
++static ggml_cpu_mmid_begin_hook_t g_mmid_begin_hook = NULL;
++static ggml_cpu_mmid_end_hook_t   g_mmid_end_hook   = NULL;
++static void *                     g_mmid_hook_data  = NULL;
++static unsigned char              g_mmid_skip[512]; // == GGML_MMID_MAX_REORDER_EXPERTS, asserted below
++static bool                       g_mmid_skip_on    = false;
++void ggml_cpu_set_mmid_split_hooks(ggml_cpu_mmid_begin_hook_t begin, ggml_cpu_mmid_end_hook_t end, void * user_data) {
++    g_mmid_begin_hook = begin;
++    g_mmid_end_hook   = end;
++    g_mmid_hook_data  = user_data;
++}
++static void *                       g_expert_probe_hook_data = NULL;
++void ggml_cpu_set_expert_probe_hook(ggml_cpu_expert_probe_hook_t hook, void * user_data) {
++    g_expert_probe_hook      = hook;
++    g_expert_probe_hook_data = user_data;
++}
++
++// moe-phone: the largest expert count this reordering supports without heap allocation. Every model
++// measured here is far below it (Qwen3-30B-A3B has 128, OLMoE 64); above it the kernel keeps the
++// original ascending order, which is always correct.
++#define GGML_MMID_MAX_REORDER_EXPERTS 512
++_Static_assert(sizeof(g_mmid_skip) == GGML_MMID_MAX_REORDER_EXPERTS, "mmid skip mask size");
++
++// moe-phone: the repacked MUL_MAT_ID kernel (repack.cpp) calls this at the same point the generic
++// kernel calls the hook, so an overlapping streaming engine still gets to block until the expert
++// has landed before its bytes are read.
++void ggml_cpu_notify_expert_consumed(const struct ggml_tensor * src0, int expert) {
++    if (g_expert_ready_hook) {
++        g_expert_ready_hook(src0, expert, g_expert_ready_hook_data);
++    }
++}
++
+ // Note: once we move threading into a separate C++ file
+ // will use std::hardware_destructive_interference_size instead of hardcoding it here
+ // and we'll use C++ attribute syntax.
+@@ -1645,6 +1686,12 @@ static void ggml_compute_forward_mul_mat_id(
+                 matrix_row_counts[i02] += 1;
+             }
+         }
++        // moe-phone: the split decision is taken here, while only thread 0 runs; the barrier below publishes it.
++        g_mmid_skip_on = false;
++        if (g_mmid_begin_hook && n_as <= GGML_MMID_MAX_REORDER_EXPERTS) {
++            memset(g_mmid_skip, 0, (size_t) n_as);
++            g_mmid_skip_on = g_mmid_begin_hook(dst, g_mmid_skip, n_as, g_mmid_hook_data);
++        }
+     }
+ 
+     // reset current_chunk
+@@ -1655,12 +1702,38 @@ static void ggml_compute_forward_mul_mat_id(
+ 
+     ggml_barrier(params->threadpool);
+ 
++    // moe-phone: two passes over the selected experts when a residency probe is installed -- pass 0
++    // takes the ones already in memory, pass 1 the remainder. Each THREAD may order the experts
++    // differently and the result is still exact: every thread visits every selected expert exactly once,
++    // and each expert's chunks are claimed from its own atomic counter, so no chunk is computed twice or
++    // skipped. `done` records what pass 0 took, because an expert can become resident between the
++    // passes and must not then be computed again.
++    const bool reorder = g_expert_probe_hook && n_as <= GGML_MMID_MAX_REORDER_EXPERTS;
++    unsigned char done[GGML_MMID_MAX_REORDER_EXPERTS];
++    if (reorder) {
++        memset(done, 0, (size_t) n_as);
++    }
++    for (int pass = 0; pass < (reorder ? 2 : 1); ++pass) {
+     for (int cur_a = 0; cur_a < n_as; ++cur_a) {
+         const int64_t cne1 = matrix_row_counts[cur_a];
+ 
+         if (cne1 == 0) {
+             continue;
+         }
++        if (g_mmid_skip_on && g_mmid_skip[cur_a]) {
++            continue; // moe-phone: an external device computes this expert (mmid split hooks)
++        }
++
++        if (reorder) {
++            if (pass == 0) {
++                if (!g_expert_probe_hook(src0, cur_a, g_expert_probe_hook_data)) {
++                    continue; // still in flight: come back to it in pass 1
++                }
++                done[cur_a] = 1;
++            } else if (done[cur_a]) {
++                continue; // already computed in pass 0
++            }
++        }
+ 
+         // Signal an external expert-streaming engine that this expert is about to be
+         // consumed; the hook may block until src0's expert weights are resident.
+@@ -1669,6 +1742,10 @@ static void ggml_compute_forward_mul_mat_id(
+         }
+ 
+         const char * src0_cur = (const char *) src0->data + cur_a * nb02;
++        if (g_expert_data_hook) { // moe-phone slot arena: the expert's weights live in a pool slot
++            const char * p = g_expert_data_hook(src0, cur_a, g_expert_data_hook_data);
++            if (p) src0_cur = p;
++        }
+         const void * wdata = (src1->type == vec_dot_type) ? src1->data : params->wdata;
+         const size_t row_size = ggml_row_size(vec_dot_type, ne10);
+ 
+@@ -1721,6 +1798,10 @@ static void ggml_compute_forward_mul_mat_id(
+             current_chunk = atomic_fetch_add_explicit(current_chunk_ctr, 1, memory_order_relaxed);
+         }
+     }
++    } // moe-phone: end of the resident-first pass loop
++    if (ith == 0 && g_mmid_skip_on && g_mmid_end_hook) {
++        g_mmid_end_hook(dst, g_mmid_hook_data); // moe-phone: fill the externally computed experts' rows
++    }
+ }
+ 
+ /////////////////////////////////
+diff --git a/ggml/src/ggml-cpu/repack.cpp b/ggml/src/ggml-cpu/repack.cpp
+index 9689ca3..cb12b22 100644
+--- a/ggml/src/ggml-cpu/repack.cpp
++++ b/ggml/src/ggml-cpu/repack.cpp
+@@ -1,5 +1,14 @@
+ #define GGML_COMMON_IMPL_CPP
+ #define GGML_COMMON_DECL_CPP
++// moe-phone: defined in ggml-cpu.c
++#ifdef __cplusplus
++extern "C" {
++#endif
++void ggml_cpu_notify_expert_consumed(const struct ggml_tensor * src0, int expert);
++#ifdef __cplusplus
++}
++#endif
++
+ #include "ggml-common.h"
+ #include "ggml-backend-impl.h"
+ 
+@@ -4476,6 +4485,10 @@ template <typename BLOC_TYPE, int64_t INTER_SIZE, int64_t NB_COLS, ggml_type PAR
+                 continue;
+             }
+ 
++            // moe-phone: same contract as the generic kernel - let a streaming engine block until
++            // this expert's (repacked) bytes have landed before they are read
++            ggml_cpu_notify_expert_consumed(src0, cur_a);
++
+             const auto * src0_cur = (const char *) src0->data + cur_a*nb02;
+ 
+             //const int64_t nr0 = ne01; // src0 rows
+@@ -4834,3 +4847,58 @@ ggml_backend_buffer_type_t ggml_backend_cpu_repack_buffer_type(void) {
+ 
+     return &ggml_backend_cpu_buffer_type_repack;
+ }
++
++
++// ---- moe-phone: repacked kernels for externally streamed expert tensors -------------------------
++// A tensor whose ->buffer has the repack buffer type and whose ->extra holds its traits is dispatched
++// to the repacked kernels by ggml_cpu_extra_compute_forward (traits.cpp). A streaming engine rebinds
++// expert ->data to its own cache, so the tensor cannot live in a real repack buffer; it is tagged with
++// one shared 64-byte repack buffer instead, and each expert slice is repacked in place when it lands.
++#include <mutex>
++static ggml_backend_buffer_t g_moe_repack_tag = nullptr;
++static std::mutex            g_moe_repack_mtx;
++
++extern "C" {
++
++bool ggml_cpu_repack_bind_tensor(struct ggml_tensor * t) {
++    const auto * traits = ggml_repack_get_optimal_repack_type(t);
++    if (!traits) {
++        return false;
++    }
++    {
++        std::lock_guard<std::mutex> lk(g_moe_repack_mtx);
++        if (!g_moe_repack_tag) {
++            g_moe_repack_tag = ggml_backend_buft_alloc_buffer(ggml_backend_cpu_repack_buffer_type(), 64);
++        }
++    }
++    if (!g_moe_repack_tag) {
++        return false;
++    }
++    t->extra  = (void *) const_cast<ggml::cpu::tensor_traits *>(traits);
++    t->buffer = g_moe_repack_tag;
++    return true;
++}
++
++bool ggml_cpu_repack_is_bound(const struct ggml_tensor * t) {
++    return g_moe_repack_tag != nullptr && t->buffer == g_moe_repack_tag && t->extra != nullptr;
++}
++
++bool ggml_cpu_repack_slice(const struct ggml_tensor * t, void * slice, size_t nbytes) {
++    if (!ggml_cpu_repack_is_bound(t)) {
++        return false;
++    }
++    ggml_tensor tmp = *t;          // one expert: a 2-D view of the 3-D expert tensor
++    tmp.ne[2] = 1;
++    tmp.ne[3] = 1;
++    tmp.data  = slice;
++    const size_t expect = (size_t) (tmp.ne[0] / ggml_blck_size(tmp.type)) * ggml_type_size(tmp.type) * (size_t) tmp.ne[1];
++    if (nbytes != expect) {
++        return false;              // never repack a partial or mis-sized slice
++    }
++    thread_local std::vector<uint8_t> src;
++    src.assign((uint8_t *) slice, (uint8_t *) slice + nbytes);
++    auto * tb = (ggml::cpu::repack::tensor_traits_base *) t->extra;
++    return tb->repack(&tmp, src.data(), nbytes) == 0;
++}
++
++} // extern "C"

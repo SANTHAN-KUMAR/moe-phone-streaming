@@ -1,0 +1,2 @@
+ppl: 3.9774  nll: 1.38063  next-token hits: 2236/3258 (68.6%)  779.91 s
+ppl-policy: 0/0 routed experts dropped, 0/0 reranked slots substituted

@@ -1,0 +1,6 @@
+3c8adf7119496f38a14229fa8673ec60  bmoe-cli
+8c150adf1dfb6458c9d53235e0e47112  libggml-base.so
+d35e8b8398e50cd0695f2caf4d0d5a0c  libggml-cpu.so
+1e120a992b608c7f8e59c73c660e80b7  libggml.so
+d3eaf7ce04a356f58327e90d941e5a0a  libllama-common.so
+bab6d7677cb6bb2a981043fed3959778  libllama.so

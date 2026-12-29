@@ -1,0 +1,1 @@
+Write a Python class that implements an LRU cache with get, put and delete in constant time. Include type hints, docstrings, thread safety and a set of unit tests, then explain the design step by step.

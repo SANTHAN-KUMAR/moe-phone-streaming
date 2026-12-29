@@ -1,0 +1,374 @@
+bmoe: reading backend module libggml-cpu-android_armv8.0_1.so exports ...
+bmoe: reading backend module libggml-cpu-android_armv8.2_1.so exports ...
+bmoe: reading backend module libggml-cpu-android_armv8.2_2.so exports ...
+bmoe: reading backend module libggml-cpu-android_armv8.6_1.so exports ...
+bmoe: reading backend module libggml-cpu-android_armv9.0_1.so exports ...
+bmoe: reading backend module libggml-cpu-android_armv9.2_1.so exports ...
+bmoe: reading backend module libggml-cpu-android_armv9.2_2.so exports ...
+bmoe: backend module choice for cpu: libggml-cpu-android_armv9.2_2.so (score 127) of 7 variants
+bmoe: loading backend module libggml-cpu-android_armv9.2_2.so ...
+load_backend: loaded CPU backend from /data/local/tmp/moe-stream/bmoe-v0.60.0/libggml-cpu-android_armv9.2_2.so
+bmoe: backend module libggml-cpu-android_armv9.2_2.so registered CPU in 1 ms
+bmoe: memory: phase=auto-probe-begin process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=58.641 compressed_or_swap_mib=0.000 system_available_mib=6084.371
+bmoe: memory: phase=auto-hardware process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=58.703 compressed_or_swap_mib=0.000 system_available_mib=6083.609
+bmoe: plan: the devices stage took 0.0 s
+llama_model_loader: loaded meta data with 35 key-value pairs and 579 tensors from /data/local/tmp/moe-stream/Qwen3-30B-A3B-Q4_0.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen3moe
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Qwen3-30B-A3B
+llama_model_loader: - kv   3:                           general.basename str              = Qwen3-30B-A3B
+llama_model_loader: - kv   4:                       general.quantized_by str              = Unsloth
+llama_model_loader: - kv   5:                         general.size_label str              = 30B-A3B
+llama_model_loader: - kv   6:                           general.repo_url str              = https://huggingface.co/unsloth
+llama_model_loader: - kv   7:                       qwen3moe.block_count u32              = 48
+llama_model_loader: - kv   8:                    qwen3moe.context_length u32              = 40960
+llama_model_loader: - kv   9:                  qwen3moe.embedding_length u32              = 2048
+llama_model_loader: - kv  10:               qwen3moe.feed_forward_length u32              = 6144
+llama_model_loader: - kv  11:              qwen3moe.attention.head_count u32              = 32
+llama_model_loader: - kv  12:           qwen3moe.attention.head_count_kv u32              = 4
+llama_model_loader: - kv  13:                    qwen3moe.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  14:  qwen3moe.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  15:                 qwen3moe.expert_used_count u32              = 8
+llama_model_loader: - kv  16:              qwen3moe.attention.key_length u32              = 128
+llama_model_loader: - kv  17:            qwen3moe.attention.value_length u32              = 128
+llama_model_loader: - kv  18:                      qwen3moe.expert_count u32              = 128
+llama_model_loader: - kv  19:        qwen3moe.expert_feed_forward_length u32              = 768
+llama_model_loader: - kv  20:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  21:                         tokenizer.ggml.pre str              = qwen2
+llama_model_loader: - kv  22:                      tokenizer.ggml.tokens arr[str,151936]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  23:                  tokenizer.ggml.token_type arr[i32,151936]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  24:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  25:                tokenizer.ggml.eos_token_id u32              = 151645
+llama_model_loader: - kv  26:            tokenizer.ggml.padding_token_id u32              = 151654
+llama_model_loader: - kv  27:               tokenizer.ggml.add_bos_token bool             = false
+llama_model_loader: - kv  28:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+llama_model_loader: - kv  29:               general.quantization_version u32              = 2
+llama_model_loader: - kv  30:                          general.file_type u32              = 2
+llama_model_loader: - kv  31:                      quantize.imatrix.file str              = Qwen3-30B-A3B-GGUF/imatrix_unsloth.dat
+llama_model_loader: - kv  32:                   quantize.imatrix.dataset str              = unsloth_calibration_Qwen3-30B-A3B.txt
+llama_model_loader: - kv  33:             quantize.imatrix.entries_count i32              = 384
+llama_model_loader: - kv  34:              quantize.imatrix.chunks_count i32              = 685
+llama_model_loader: - type  f32:  241 tensors
+llama_model_loader: - type q4_0:  331 tensors
+llama_model_loader: - type q4_1:    6 tensors
+llama_model_loader: - type q6_K:    1 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_0
+print_info: file size   = 16.18 GiB (4.55 BPW) 
+load: 0 unused tokens
+load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: printing all EOG tokens:
+load:   - 128247 ('</s>')
+load:   - 151643 ('<|endoftext|>')
+load:   - 151645 ('<|im_end|>')
+load:   - 151662 ('<|fim_pad|>')
+load:   - 151663 ('<|repo_name|>')
+load:   - 151664 ('<|file_sep|>')
+load: special tokens cache size = 27
+load: token to piece cache size = 0.9311 MB
+print_info: arch                  = qwen3moe
+print_info: vocab_only            = 0
+print_info: no_alloc              = 1
+print_info: n_ctx_train           = 40960
+print_info: n_embd_inp            = 2048
+print_info: n_embd                = 2048
+print_info: n_embd_out            = 2048
+print_info: n_layer               = 48
+print_info: n_layer_all           = 48
+print_info: n_head                = 32
+print_info: n_head_kv             = 4
+print_info: n_rot                 = 128
+print_info: n_swa                 = 0
+print_info: is_swa_any            = 0
+print_info: non_causal_type       = 0
+print_info: n_embd_head_k         = 128
+print_info: n_embd_head_v         = 128
+print_info: n_gqa                 = 8
+print_info: n_embd_k_gqa          = 512
+print_info: n_embd_v_gqa          = 512
+print_info: f_norm_eps            = 0.0e+00
+print_info: f_norm_rms_eps        = 1.0e-06
+print_info: f_clamp_kqv           = 0.0e+00
+print_info: f_max_alibi_bias      = 0.0e+00
+print_info: f_logit_scale         = 0.0e+00
+print_info: f_attn_scale          = 0.0e+00
+print_info: f_attn_value_scale    = 0.0000
+print_info: n_ff                  = 6144
+print_info: n_expert              = 128
+print_info: n_expert_used         = 8
+print_info: n_expert_groups       = 0
+print_info: n_group_used          = 0
+print_info: causal attn           = 1
+print_info: pooling type          = -1
+print_info: rope type             = 2
+print_info: rope scaling          = linear
+print_info: freq_base_train       = 1000000.0
+print_info: freq_scale_train      = 1
+print_info: n_ctx_orig_yarn       = 40960
+print_info: rope_yarn_log_mul     = 0.0000
+print_info: rope_finetuned        = unknown
+print_info: model type            = 30B.A3B
+print_info: model params          = 30.53 B
+print_info: general.name          = Qwen3-30B-A3B
+print_info: n_ff_exp              = 768
+print_info: vocab type            = BPE
+print_info: n_vocab               = 151936
+print_info: n_merges              = 151387
+print_info: BOS token             = 11 ','
+print_info: EOS token             = 151645 '<|im_end|>'
+print_info: EOT token             = 151645 '<|im_end|>'
+print_info: PAD token             = 151654 '<|vision_pad|>'
+print_info: LF token              = 198 'Ċ'
+print_info: FIM PRE token         = 151659 '<|fim_prefix|>'
+print_info: FIM SUF token         = 151661 '<|fim_suffix|>'
+print_info: FIM MID token         = 151660 '<|fim_middle|>'
+print_info: FIM PAD token         = 151662 '<|fim_pad|>'
+print_info: FIM REP token         = 151663 '<|repo_name|>'
+print_info: FIM SEP token         = 151664 '<|file_sep|>'
+print_info: EOG token             = 128247 '</s>'
+print_info: EOG token             = 151643 '<|endoftext|>'
+print_info: EOG token             = 151645 '<|im_end|>'
+print_info: EOG token             = 151662 '<|fim_pad|>'
+print_info: EOG token             = 151663 '<|repo_name|>'
+print_info: EOG token             = 151664 '<|file_sep|>'
+print_info: max token length      = 256
+load_tensors: loading model tensors, this can take a while... (load_mode = none)
+load_tensors:          CPU model buffer size =     0.00 MiB
+load_tensors:   CPU_REPACK model buffer size =     0.00 MiB
+bmoe: memory: phase=auto-device-support process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=62.242 compressed_or_swap_mib=0.000 system_available_mib=5934.789
+bmoe: plan: the model stage took 1.4 s
+bmoe: memory: phase=auto-bandwidth process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=63.398 compressed_or_swap_mib=0.000 system_available_mib=5518.145
+bmoe: memory: phase=auto-device-costs process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=63.398 compressed_or_swap_mib=0.000 system_available_mib=5518.145
+bmoe: plan: the compute stage took 3.3 s
+bmoe: memory: phase=auto-storage process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=63.371 compressed_or_swap_mib=0.000 system_available_mib=5435.836
+bmoe: plan: the storage stage took 3.6 s
+bmoe: memory: phase=auto-headroom process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=63.371 compressed_or_swap_mib=0.000 system_available_mib=5435.836
+bmoe: plan: the memory stage took 0.0 s
+load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+bmoe: memory: phase=auto-probe-end process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=63.496 compressed_or_swap_mib=0.000 system_available_mib=5447.555
+bmoe: plan: the placement stage took 0.4 s
+bmoe: plan: the rules stage took 0.0 s
+plan: this model's routing read from /data/local/tmp/moe-stream/v060_routing/c254359a21ef7a99.routing
+plan: machine 8 cores, 6084 MiB available of 11150 MiB, 26 GiB/s on this model's matmul
+plan: storage: uncached reads in effect; 224 KiB: 1 lane 788 MiB/s 2 lanes 1427 MiB/s 4 lanes 1928 MiB/s; 896 KiB: 1 lane 1269 MiB/s 2 lanes 2061 MiB/s 4 lanes 2217 MiB/s; 3584 KiB: 1 lane 1756 MiB/s 2 lanes 2730 MiB/s 4 lanes 2648 MiB/s; refault 38 MiB/s; mapped copy 786 MiB/s
+plan: device CPU (host): one token 26 GiB/s (same result), 512 tokens wide 11 GiB/s (same result); this model's layer: experts 10.3, dense 12.2 GiB/s; crossing 0 us
+plan: model qwen3moe, 128 experts top-8 over 48 of 48 blocks
+plan:   embedding      166 MiB,       0 MiB/token  (row-gathered)
+plan:   attention      486 MiB,     486 MiB/token
+plan:   dense-ffn       48 MiB,      48 MiB/token
+plan:   experts      15624 MiB,     976 MiB/token  (streamable)
+plan:   output         243 MiB,     243 MiB/token
+plan:   other            0 MiB,       0 MiB/token
+plan: regime experts-stream
+plan:   token cycle 976 MiB
+plan:   ubatch         2048       [derived] a graph as wide as the context (2048 tokens) reserves 264 MiB of compute buffers, inside 10% of the 6084 MiB this process may hold: a prompt that wide is computed in one pass.
+plan:   placement      0 layers on devices [measured] the capacity fitter found a placement that is projected to fit; 48 of 48 MoE layers keep their experts on the host, host-resident 1314 MiB, on devices 0 MiB, context 2048 (fitter's host breakdown: model 935, context 105, compute 264 MiB; file 16569, experts 15624)
+plan:   ctx-size       2048       [policy] the value this run was given, not a choice: the capacity fitter only picks a context when it is handed a zero and this planner always pins it, so nothing has weighed this number against what the memory it reserves would buy as expert cache
+plan:   regime         experts-stream [derived] on the host 16938 MiB (dense 1314, of which 166 MiB are embedding tables the run may leave mapped, weighed without) against 5475 MiB usable, which is the 6084 MiB this process may hold (as reported available, unmeasured) less a 608 MiB margin (reclaimed into compressed RAM)
+plan:   extra-offload  none       [measured] 1 backends were registered and none of them offered a compute device beyond the host CPU, so there was nothing to consider past what the fitter placed
+plan:   experts        host       [derived] a streamed expert must live in a host buffer whose pointer we may rebind onto the file's native layout
+plan:   decode-cost    compute x0.66 [measured] measured on an earlier load of this model here: its decode computed for 101.8 ms a token at 4 threads, flash waits excluded, where the matmul rates price the same placement at 155.3 ms, so every group's compute is priced 0.66x; its expert cache served 87% of the decode lookups at 4271 MiB, where the replay of this model's routing credits 85% there, so the credit stands: a measurement above the replay is not a reason to credit past it
+plan:   prefill-device off        [measured] no compute device beyond the host CPU was enumerated, so the prefill runs where the decode does
+plan:   dense-weights  pinned     [derived] anonymous memory here is reclaimed into compressed RAM, and the 778 MiB dense set fits whole in the 5780 MiB this process may hold reclaim-exempt (up to 2047 MiB per buffer)
+plan:   dense-mapped   1 table(s) [derived] the allocation priced the embedding group as mmap (left mapped: the graph gathers rows from it, so a token reads a few KiB of it however large the table is, and residency would buy bytes nothing reads), and the pinned policy would otherwise copy its 166 MiB into memory the ledger did not charge
+plan:   memory-ledger  5828 MiB   [derived] held 5828 of 5828 MiB holdable, of which locked 778 MiB of 5780 MiB lockable: context and compute 369, dense 778 locked, expert cache 4680
+plan:   storage-rate   1.7 GiB/s  [derived] this model's expert slice is 896 KiB and at that request size this storage gives 1705 MiB/s over 4 lanes: the expert lane is priced there, not at the storage's peak
+plan:   cache-floor    976 MiB    [derived] the engine's fixed cache guard (1500 MiB) is above this model's token cycle (976 MiB), so a budget between the two returns hits and needs force-cache to be accepted; the floor enforced here is the model's
+plan:   cache-raised   4.6 GiB    [derived] the ranking left the expert cache off: the groups ranked ahead of it took the budget and 4327 MiB was left, under the 976 MiB one token's routing reads. A offered cache is not memory a reclaim has to write to take back, so the holdable ceiling is raised by 352 MiB for it, and with that raise the cache is 4680 MiB, over the floor: the raise is the cache's, as it is for a cache the ranking did size
+plan:   shared-memory  -          [derived] every device here reads the host's own memory, so moving a weight onto one frees nothing: the capacity tier is inert and only bandwidth was left to compare
+plan:   cache-hits     88%        [measured] measured on this model: an LRU replay of the routing it recorded on an earlier run (256 decoded and 34 prompt tokens) at every cache size up to the whole expert set; at 4680 MiB it serves 88% of the decode lookups, where the linear credit would have said 30%
+plan:   moe-stream     on         [derived] the experts do not fit but the dense set does
+plan:   cache-mb       4680       [derived] what the cache is worth out of 5475 MiB usable, ranked against the resident groups by seconds saved per byte of RAM, with what none of them wanted added: 5458 MiB committed in total, of which 4680 MiB is cache, over a floor of 976 MiB
+plan:   kv-budget      105 MiB    [measured] the context reserves 105 MiB on the host at K/V q8_0/q8_0 and its compute buffers another 264, against 4680 MiB left for the expert cache: the two come out of the same memory, and a shorter context is the caller's cheapest way to buy cache. The cache type is set by --cache-type-k and --cache-type-v, never by this plan: f16 is lossless, q8_0 (the default) halves the bytes
+plan:   io-threads     4          [measured] the highest measured rate for this model's 896 KiB expert slice on this storage
+plan:   o-direct       on         [measured] uncached reads return correct bytes on this path
+plan:   release-mmap   off        [derived] this run keeps a live pointer into the mapping (a tied head, a draft block, a dense policy that stays mapped, or a table left mapped), so the mapping cannot be released whatever the storage does
+plan:   lossy          off        [policy] no quality budget was given, and a policy that changes the output must never arm itself
+plan:   overlap        off        [measured] measured on this model: an earlier load's first answer decoded in alternating windows with overlap on and off, 2 rounds of the one tried, each between two of the other; on was +7%, inside the 10% margin, so off held
+plan:   threads        4          [measured] measured on this model: an earlier load's first answer decoded in alternating windows with 4 and 2 threads, 2 rounds each between two of the incumbent's; the best other count was -2%, inside the 10% margin, so 4 held; prefill keeps 1, which the trial did not measure
+plan:   read-rate      x0.77      [measured] a decode here spent 68 us per major fault; a decode here read the experts at 1705 MiB/s on 4 lane(s), where the storage probe read this model's 896 KiB slices at 2217: every flash read is priced at the decode's rate
+plan:   cost 172.5 ms/token predicted, 46544.3 ms/token with nothing resident
+plan:     embedding  mmap                0 MiB held,    0.03 ms/token  left mapped: the graph gathers rows from it, so a token reads a few KiB of it however large the table is, and residency would buy bytes nothing reads
+plan:     attention  pinned            486 MiB held,   25.54 ms/token  pinned: read whole, every token
+plan:     dense-ffn  pinned             48 MiB held,    2.54 ms/token  pinned: read whole, every token
+plan:     experts    expert-stream    4680 MiB held,  131.65 ms/token  streamed with a 4680 MiB cache, 30% of the expert set; credited hit rate 88% [measured on this model]: its own routing, 256 decoded tokens, replayed through the cache at this size
+plan:     output     pinned            243 MiB held,   12.78 ms/token  pinned: read whole, every token
+plan:     other      pinned              0 MiB held,    0.00 ms/token  pinned: read whole, every token
+plan:   memory held 5828 of 5828 MiB holdable, locked 778 of 5780 MiB lockable
+plan:     context and compute     369 MiB  ordinary
+plan:     dense                   778 MiB  locked
+plan:     expert cache           4680 MiB  ordinary
+plan: reproduce with
+  bmoe-cli -m /data/local/tmp/moe-stream/Qwen3-30B-A3B-Q4_0.gguf --n-predict 256 --think --threads-batch 1 --chatml --moe-stream --cache-mb 4680 --dense-weights pinned --dense-mapped token_embd.weight
+llama_model_loader: loaded meta data with 35 key-value pairs and 579 tensors from /data/local/tmp/moe-stream/Qwen3-30B-A3B-Q4_0.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = qwen3moe
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Qwen3-30B-A3B
+llama_model_loader: - kv   3:                           general.basename str              = Qwen3-30B-A3B
+llama_model_loader: - kv   4:                       general.quantized_by str              = Unsloth
+llama_model_loader: - kv   5:                         general.size_label str              = 30B-A3B
+llama_model_loader: - kv   6:                           general.repo_url str              = https://huggingface.co/unsloth
+llama_model_loader: - kv   7:                       qwen3moe.block_count u32              = 48
+llama_model_loader: - kv   8:                    qwen3moe.context_length u32              = 40960
+llama_model_loader: - kv   9:                  qwen3moe.embedding_length u32              = 2048
+llama_model_loader: - kv  10:               qwen3moe.feed_forward_length u32              = 6144
+llama_model_loader: - kv  11:              qwen3moe.attention.head_count u32              = 32
+llama_model_loader: - kv  12:           qwen3moe.attention.head_count_kv u32              = 4
+llama_model_loader: - kv  13:                    qwen3moe.rope.freq_base f32              = 1000000.000000
+llama_model_loader: - kv  14:  qwen3moe.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  15:                 qwen3moe.expert_used_count u32              = 8
+llama_model_loader: - kv  16:              qwen3moe.attention.key_length u32              = 128
+llama_model_loader: - kv  17:            qwen3moe.attention.value_length u32              = 128
+llama_model_loader: - kv  18:                      qwen3moe.expert_count u32              = 128
+llama_model_loader: - kv  19:        qwen3moe.expert_feed_forward_length u32              = 768
+llama_model_loader: - kv  20:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  21:                         tokenizer.ggml.pre str              = qwen2
+llama_model_loader: - kv  22:                      tokenizer.ggml.tokens arr[str,151936]  = ["!", "\"", "#", "$", "%", "&", "'", ...
+llama_model_loader: - kv  23:                  tokenizer.ggml.token_type arr[i32,151936]  = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, ...
+llama_model_loader: - kv  24:                      tokenizer.ggml.merges arr[str,151387]  = ["Ġ Ġ", "ĠĠ ĠĠ", "i n", "Ġ t",...
+llama_model_loader: - kv  25:                tokenizer.ggml.eos_token_id u32              = 151645
+llama_model_loader: - kv  26:            tokenizer.ggml.padding_token_id u32              = 151654
+llama_model_loader: - kv  27:               tokenizer.ggml.add_bos_token bool             = false
+llama_model_loader: - kv  28:                    tokenizer.chat_template str              = {%- if tools %}\n    {{- '<|im_start|>...
+llama_model_loader: - kv  29:               general.quantization_version u32              = 2
+llama_model_loader: - kv  30:                          general.file_type u32              = 2
+llama_model_loader: - kv  31:                      quantize.imatrix.file str              = Qwen3-30B-A3B-GGUF/imatrix_unsloth.dat
+llama_model_loader: - kv  32:                   quantize.imatrix.dataset str              = unsloth_calibration_Qwen3-30B-A3B.txt
+llama_model_loader: - kv  33:             quantize.imatrix.entries_count i32              = 384
+llama_model_loader: - kv  34:              quantize.imatrix.chunks_count i32              = 685
+llama_model_loader: - type  f32:  241 tensors
+llama_model_loader: - type q4_0:  331 tensors
+llama_model_loader: - type q4_1:    6 tensors
+llama_model_loader: - type q6_K:    1 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = Q4_0
+print_info: file size   = 16.18 GiB (4.55 BPW) 
+load: 0 unused tokens
+load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+load: printing all EOG tokens:
+load:   - 128247 ('</s>')
+load:   - 151643 ('<|endoftext|>')
+load:   - 151645 ('<|im_end|>')
+load:   - 151662 ('<|fim_pad|>')
+load:   - 151663 ('<|repo_name|>')
+load:   - 151664 ('<|file_sep|>')
+load: special tokens cache size = 27
+load: token to piece cache size = 0.9311 MB
+print_info: arch                  = qwen3moe
+print_info: vocab_only            = 0
+print_info: no_alloc              = 0
+print_info: n_ctx_train           = 40960
+print_info: n_embd_inp            = 2048
+print_info: n_embd                = 2048
+print_info: n_embd_out            = 2048
+print_info: n_layer               = 48
+print_info: n_layer_all           = 48
+print_info: n_head                = 32
+print_info: n_head_kv             = 4
+print_info: n_rot                 = 128
+print_info: n_swa                 = 0
+print_info: is_swa_any            = 0
+print_info: non_causal_type       = 0
+print_info: n_embd_head_k         = 128
+print_info: n_embd_head_v         = 128
+print_info: n_gqa                 = 8
+print_info: n_embd_k_gqa          = 512
+print_info: n_embd_v_gqa          = 512
+print_info: f_norm_eps            = 0.0e+00
+print_info: f_norm_rms_eps        = 1.0e-06
+print_info: f_clamp_kqv           = 0.0e+00
+print_info: f_max_alibi_bias      = 0.0e+00
+print_info: f_logit_scale         = 0.0e+00
+print_info: f_attn_scale          = 0.0e+00
+print_info: f_attn_value_scale    = 0.0000
+print_info: n_ff                  = 6144
+print_info: n_expert              = 128
+print_info: n_expert_used         = 8
+print_info: n_expert_groups       = 0
+print_info: n_group_used          = 0
+print_info: causal attn           = 1
+print_info: pooling type          = -1
+print_info: rope type             = 2
+print_info: rope scaling          = linear
+print_info: freq_base_train       = 1000000.0
+print_info: freq_scale_train      = 1
+print_info: n_ctx_orig_yarn       = 40960
+print_info: rope_yarn_log_mul     = 0.0000
+print_info: rope_finetuned        = unknown
+print_info: model type            = 30B.A3B
+print_info: model params          = 30.53 B
+print_info: general.name          = Qwen3-30B-A3B
+print_info: n_ff_exp              = 768
+print_info: vocab type            = BPE
+print_info: n_vocab               = 151936
+print_info: n_merges              = 151387
+print_info: BOS token             = 11 ','
+print_info: EOS token             = 151645 '<|im_end|>'
+print_info: EOT token             = 151645 '<|im_end|>'
+print_info: PAD token             = 151654 '<|vision_pad|>'
+print_info: LF token              = 198 'Ċ'
+print_info: FIM PRE token         = 151659 '<|fim_prefix|>'
+print_info: FIM SUF token         = 151661 '<|fim_suffix|>'
+print_info: FIM MID token         = 151660 '<|fim_middle|>'
+print_info: FIM PAD token         = 151662 '<|fim_pad|>'
+print_info: FIM REP token         = 151663 '<|repo_name|>'
+print_info: FIM SEP token         = 151664 '<|file_sep|>'
+print_info: EOG token             = 128247 '</s>'
+print_info: EOG token             = 151643 '<|endoftext|>'
+print_info: EOG token             = 151645 '<|im_end|>'
+print_info: EOG token             = 151662 '<|fim_pad|>'
+print_info: EOG token             = 151663 '<|repo_name|>'
+print_info: EOG token             = 151664 '<|file_sep|>'
+print_info: max token length      = 256
+load_tensors: loading model tensors, this can take a while... (load_mode = mmap)
+init_mappings: prefetch size (16.19 GiB) is larger than host memory (10.89 GiB), not prefetching
+load_tensors:   CPU_Mapped model buffer size = 16569.15 MiB
+bmoe: model load: weights 0% copied (0.1 s, 0.1 s since the last line)
+bmoe: model load: weights 100% copied (0.1 s, 0.0 s since the last line)
+bmoe: memory: phase=model-loaded process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=97.566 compressed_or_swap_mib=0.000 system_available_mib=5394.902
+llama_init_from_model: enabling flash_attn since it is required for quantized V cache
+llama_context: constructing llama_context
+llama_context: n_seq_max             = 1
+llama_context: n_ctx                 = 2048
+llama_context: n_ctx_seq             = 2048
+llama_context: n_batch               = 2048
+llama_context: n_ubatch              = 2048
+llama_context: causal_attn           = 1
+llama_context: flash_attn            = enabled
+llama_context: kv_unified            = false
+llama_context: freq_base             = 1000000.0
+llama_context: freq_scale            = 1
+llama_context: n_rs_seq              = 0
+llama_context: rs_replay             = false
+llama_context: n_outputs_max         = 128
+llama_context: n_outputs_max_per_seq = 1
+llama_context: n_ctx_seq (2048) < n_ctx_train (40960) -- the full capacity of the model will not be utilized
+llama_context:        CPU  output buffer size =     0.58 MiB
+llama_kv_cache:        CPU KV buffer size =   102.00 MiB
+llama_kv_cache: size =  102.00 MiB (  2048 cells,  48 layers,  1/1 seqs), K (q8_0):   51.00 MiB, V (q8_0):   51.00 MiB
+llama_kv_cache: n_rot_k = 128, n_embd_head_k_all = 128
+llama_kv_cache: n_rot_v = 64, n_embd_head_k_all = 128
+init_rotation:        CPU rotation buffer size =     3.75 MiB
+sched_reserve: reserving ...
+resolve_fused_ops: resolving fused DeepSeek V4 HC support:
+resolve_fused_ops: fused DeepSeek V4 HC pre enabled
+resolve_fused_ops: fused DeepSeek V4 HC comb enabled
+resolve_fused_ops: fused DeepSeek V4 HC post enabled
+sched_reserve:        CPU compute buffer size =   264.07 MiB
+sched_reserve: graph: nodes = 3609, splits = 1, input objects = 4, input tensors = 9
+sched_reserve: reserve took 9.93 ms, sched copies = 1
+bmoe: expert cache evicts by decayed frequency (half-life 8 tokens)
+bmoe: dense-weights=pinned — 166 MiB in 1 table(s) left mmap'd as the plan priced them: the graph gathers rows from them, outside the warm sweep and the residency sensor
+bmoe: dense-weights=pinned — 778 MiB in 434 pinned buffers
+bmoe: dense-weights=pinned — dropped 776 MiB of now-unused mmap pages
+bmoe: expert pages: 15623 MiB of the model's mapping handed back
+bmoe: expert streaming ON  n_expert=128 o_direct=1 io_threads=4 cache=4680 MiB shards=1
+bmoe: page cache: the model files' read-ahead handed back (1 file(s))
+bmoe: memory: phase=session-ready process_footprint_mib=-1.000 process_headroom_mib=-1.000 rss_mib=223.223 compressed_or_swap_mib=0.000 system_available_mib=5030.242
+bmoe: context checkpoints: 0.0 MiB each, up to 8 kept
+bmoe: decode cost: 104.5 ms/token of compute at 4 thread(s), 87% cache hits at 4587 MiB, the median of 7 windows
+bmoe: decode cost: flash read at 1700.5 MiB/s on 4 lane(s), 7287.6 MiB over the same steps

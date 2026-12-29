@@ -1,0 +1,15 @@
+Write a long detailed essay about the history of computing including its origins its key milestones the people involved and the future directions of the field<think>
+Okay, I need to write a long detailed essay about the history of computing, including its origins, key milestones, the people involved, and future directions. Let me start by breaking down the question. The user wants a comprehensive overview, so I should make sure each section is thorough.
+
+First, the origins.
+
+generation: 64 tokens, 0.143 s/token (7.009 tok/s)
+compute: 90.6% CPU occupancy (0.5171 cpu-s/token over 4 threads), 270.67 major faults/token
+prefill: 34 tokens, 6.236 s (5.5 tok/s) | model load 24.934 s | TTFT 31.170 s
+mode: expert streaming, cache auto, dense anon, overlap
+moe-stream: read 9699.5 MiB (151.55 MiB/token), decode 0.143 s/token (compute 0.078 + cache mgmt 0.025 + flash I/O 0.194 s/token, 781 MiB/s)
+moe-cache: 78.1% hit, resident 4729.9 MiB, budget 4730 MiB (auto)
+moe-cache: 4855 evictions, 3068 re-reads (47.9/token) — bytes the cache had already paid for once
+moe-overlap: stall 0.040 s/token (flash reads overlapped with FFN compute)
+moe-waits: drain 0.000 s/token (inside compute), adopt 0.004 s/token (inside mgmt)
+moe-prefetch: 1718.4 MiB speculative, 431/677 experts useful (64%) [stale-gate]

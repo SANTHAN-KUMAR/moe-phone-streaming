@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+# models and engine binaries are too large; see the README
+*.gguf
+*.so
+bmoe-cli

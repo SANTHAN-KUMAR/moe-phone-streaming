@@ -1,0 +1,130 @@
+2026-09-18T02:44:25+05:30 waiting for adb
+2026-09-18T02:54:26+05:30 still unreachable after 600s
+2026-09-18T03:04:43+05:30 still unreachable after 1200s
+2026-09-18T03:15:01+05:30 still unreachable after 1800s
+2026-09-18T03:25:19+05:30 still unreachable after 2400s
+2026-09-18T03:35:39+05:30 still unreachable after 3000s
+2026-09-18T03:45:56+05:30 still unreachable after 3600s
+2026-09-18T03:56:16+05:30 still unreachable after 4200s
+2026-09-18T04:06:32+05:30 still unreachable after 4800s
+2026-09-18T04:16:49+05:30 still unreachable after 5400s
+2026-09-18T04:27:08+05:30 still unreachable after 6000s
+2026-09-18T04:37:28+05:30 still unreachable after 6600s
+2026-09-18T04:47:47+05:30 still unreachable after 7200s
+2026-09-18T04:58:07+05:30 still unreachable after 7800s
+2026-09-18T05:08:27+05:30 still unreachable after 8400s
+2026-09-18T05:18:47+05:30 still unreachable after 9000s
+2026-09-18T05:29:04+05:30 still unreachable after 9600s
+2026-09-18T05:39:21+05:30 still unreachable after 10200s
+2026-09-18T05:49:41+05:30 still unreachable after 10800s
+2026-09-18T06:00:00+05:30 still unreachable after 11400s
+2026-09-18T06:10:19+05:30 still unreachable after 12000s
+2026-09-18T06:20:37+05:30 still unreachable after 12600s
+2026-09-18T06:30:53+05:30 still unreachable after 13200s
+2026-09-18T06:41:09+05:30 still unreachable after 13800s
+2026-09-18T06:51:17+05:30 still unreachable after 14400s
+2026-09-18T07:01:35+05:30 still unreachable after 15000s
+2026-09-18T07:11:50+05:30 still unreachable after 15600s
+2026-09-18T07:22:09+05:30 still unreachable after 16200s
+2026-09-18T07:32:16+05:30 still unreachable after 16800s
+2026-09-18T07:42:28+05:30 still unreachable after 17400s
+2026-09-18T07:52:48+05:30 still unreachable after 18000s
+2026-09-18T08:03:08+05:30 still unreachable after 18600s
+2026-09-18T08:13:19+05:30 still unreachable after 19200s
+2026-09-18T08:23:36+05:30 still unreachable after 19800s
+2026-09-18T08:33:55+05:30 still unreachable after 20400s
+2026-09-18T09:06:10+05:30 still unreachable after 21000s
+2026-09-18T09:16:27+05:30 still unreachable after 21600s
+2026-09-18T09:26:41+05:30 still unreachable after 22200s
+2026-09-18T09:29:45+05:30 waiting for adb
+2026-09-18T09:39:38+05:30 still unreachable after 600s
+2026-09-18T09:40:39+05:30 adb back; uptime: 25340.22 36947.03
+2026-09-18T09:40:39+05:30 meminfo: MemTotal:=11366296 MemAvailable:=5928544 SwapFree:=11487268 
+2026-09-18T09:40:41+05:30 keep_awake started
+2026-09-18T09:40:41+05:30 scripts pushed
+2026-09-18T09:40:41+05:30 installing apps
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 4418 ms
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 4177 ms
+2026-09-18T09:40:50+05:30 npu_tuning start
+2026-09-18T09:41:46+05:30 waiting for adb
+2026-09-18T09:41:47+05:30 adb back; uptime: 25407.72 37351.27
+2026-09-18T09:41:47+05:30 meminfo: MemTotal:=11366296 MemAvailable:=4121732 SwapFree:=9583612 
+2026-09-18T09:41:49+05:30 keep_awake started
+2026-09-18T09:41:49+05:30 scripts pushed
+2026-09-18T09:41:49+05:30 installing apps
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 4496 ms
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 4320 ms
+2026-09-18T09:41:58+05:30 npu_tuning start
+2026-09-18T09:43:15+05:30 npu_tuning done
+2026-09-18T09:43:16+05:30 bmoe_order3.sh start
+2026-09-18T09:44:14+05:30 waiting for adb
+2026-09-18T09:44:15+05:30 adb back; uptime: 25555.66 38311.27
+2026-09-18T09:44:15+05:30 meminfo: MemTotal:=11366296 MemAvailable:=7150824 SwapFree:=9711212 
+2026-09-18T09:44:17+05:30 keep_awake started
+2026-09-18T09:44:17+05:30 scripts pushed
+2026-09-18T09:44:17+05:30 installing apps
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 7174 ms
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 8467 ms
+2026-09-18T09:44:33+05:30 npu_tuning start
+2026-09-18T10:12:53+05:30 bmoe_order3.sh pulled from /data/local/tmp/moe-stream/bmoe_order3_20260918_0943/
+2026-09-18T10:12:54+05:30 bmoe_arena2.sh start
+2026-09-18T10:14:06+05:30 npu_tuning done
+2026-09-18T10:14:06+05:30 stopping [sh bmoe_arena]: 3621
+6498
+6500
+2026-09-18T10:14:17+05:30 stopping [bmoe-cli]: 6503
+2026-09-18T10:14:27+05:30 bmoe_order3.sh start
+2026-09-18T10:15:08+05:30 waiting for adb
+2026-09-18T10:15:09+05:30 adb back; uptime: 27409.85 46054.75
+2026-09-18T10:15:09+05:30 meminfo: MemTotal:=11366296 MemAvailable:=7228828 SwapFree:=10675872 
+2026-09-18T10:15:11+05:30 keep_awake started
+2026-09-18T10:15:11+05:30 scripts pushed
+2026-09-18T10:15:11+05:30 installing apps
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 4528 ms
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 5256 ms
+2026-09-18T10:15:21+05:30 npu_tuning start
+2026-09-18T10:15:24+05:30 bmoe_arena2.sh exited without DONE (dir '/data/local/tmp/moe-stream/bmoe_arena2_20260918_1012/')
+2026-09-18T10:15:25+05:30 bmoe_arena2.sh pulled from /data/local/tmp/moe-stream/bmoe_arena2_20260918_1012/
+2026-09-18T10:15:25+05:30 stopping [sh bmoe_order]: 8119
+10859
+2026-09-18T10:15:36+05:30 stopping [bmoe-cli]: 10860
+2026-09-18T10:15:46+05:30 bmoe_zram.sh start
+2026-09-18T10:27:33+05:30 npu_tuning done
+2026-09-18T10:27:34+05:30 bmoe_order3.sh start
+2026-09-18T10:49:38+05:30 bmoe_order3.sh pulled from /data/local/tmp/moe-stream/bmoe_order3_20260918_1027/
+2026-09-18T10:49:38+05:30 bmoe_arena2.sh start
+2026-09-18T10:52:09+05:30 bmoe_arena2.sh exited without DONE (dir '/data/local/tmp/moe-stream/bmoe_arena2_20260918_1049/')
+2026-09-18T10:52:09+05:30 bmoe_arena2.sh pulled from /data/local/tmp/moe-stream/bmoe_arena2_20260918_1049/
+2026-09-18T10:52:10+05:30 bmoe_zram.sh start

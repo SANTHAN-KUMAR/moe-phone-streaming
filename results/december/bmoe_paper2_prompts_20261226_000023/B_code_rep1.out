@@ -1,0 +1,17 @@
+Write a Python class that implements an LRU cache with get, put and delete in constant time. Include type hints, docstrings, thread safety and a set of unit tests, then explain the design step by step.<think>
+Okay, I need to write a Python class for an LRU (Least Recently Used) cache that supports get, put, and delete operations in constant time. Also, I have to include type hints, docstrings, thread safety, and unit tests. Then explain the design step by step. Let me think about how to approach this.
+
+First, I remember that an LRU cache needs to evict the least recently used item when the cache is full. The challenge is to do this in O(1) time for all operations. The standard way to achieve this is by using a combination of a hash map (dictionary) and a doubly linked list. The hash map allows O(1) access to the nodes, and the linked list allows O(1) insertion and deletion.
+
+But in Python, there's no built-in linked list structure. However, I can use the OrderedDict from the collections module. Wait, but OrderedDict in Python 3.7+ has the move_to_end and popitem methods which can help. However, the problem says to implement it with constant time operations. Using OrderedDict might be acceptable, but I need to check if it meets the O(1) requirements. Alternatively, I can implement my own linked list.
+
+Wait, the
+
+generation: 256 tokens, 0.158 s/token (6.336 tok/s)
+compute: 87.2% CPU occupancy (0.5507 cpu-s/token over 4 threads), 124.21 major faults/token
+prefill: 52 tokens, 10.220 s (5.1 tok/s) | model load 13.727 s | TTFT 23.946 s
+mode: expert streaming, cache auto, dense anon, overlap
+moe-stream: read 43236.6 MiB (168.89 MiB/token), decode 0.158 s/token (compute 0.083 + cache mgmt 0.032 + flash I/O 0.231 s/token, 731 MiB/s)
+moe-cache: 80.0% hit, resident 4927.7 MiB, budget 4929 MiB (auto)
+moe-cache: 18383 evictions, 15608 re-reads (61.0/token) — bytes the cache had already paid for once
+moe-overlap: stall 0.042 s/token (flash reads overlapped with FFN compute)

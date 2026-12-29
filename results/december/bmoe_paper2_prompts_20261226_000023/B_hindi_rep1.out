@@ -1,0 +1,17 @@
+भारत में रेलवे के इतिहास पर एक विस्तृत निबंध हिंदी में लिखिए। इसमें इसकी शुरुआत, मुख्य पड़ाव, समाज और अर्थव्यवस्था पर प्रभाव तथा भविष्य की दिशा शामिल कीजिए।<think>
+Okay, I need to write a detailed essay in Hindi about the history of the Indian Railways. The user specified including the origin, major milestones, impact on society and economy, and future direction. Let me start by recalling what I know about Indian Railways.
+
+First, the origin. I remember that the first railway line in India was built by the British. It was between Bombay (now Mumbai) and Thane in 1853. But I should check the exact date and the company involved. Maybe it was the Great Indian Peninsula Railway? Also, the first train was pulled by a steam engine, and the journey took about 35 minutes. That's a key point.
+
+Next, major milestones. There's the construction of the first trans-continental railway, like the East India Railway connecting Calcutta to Delhi. Then the development of the railway network across the country, maybe the completion of the Konkan Railway in the 1990s. Also, the introduction of the first electric locomotive in 1925. Oh, and the introduction of the Shatabdi Express in the 1980s. These are important events.
+
+Impact on society and economy. The railways connected different parts of the country,
+
+generation: 256 tokens, 0.157 s/token (6.378 tok/s)
+compute: 88.5% CPU occupancy (0.5552 cpu-s/token over 4 threads), 103.61 major faults/token
+prefill: 153 tokens, 12.503 s (12.2 tok/s) | model load 15.841 s | TTFT 28.344 s
+mode: expert streaming, cache auto, dense anon, overlap
+moe-stream: read 38017.7 MiB (148.51 MiB/token), decode 0.157 s/token (compute 0.090 + cache mgmt 0.029 + flash I/O 0.203 s/token, 730 MiB/s)
+moe-cache: 81.9% hit, resident 4698.3 MiB, budget 4699 MiB (auto)
+moe-cache: 16576 evictions, 13916 re-reads (54.4/token) — bytes the cache had already paid for once
+moe-overlap: stall 0.038 s/token (flash reads overlapped with FFN compute)

@@ -1,0 +1,10 @@
+mode=smoke binary=bmoe-i8mm-0027 md5=3c8adf7119496f38a14229fa8673ec60 model=Qwen3-30B-A3B-Q4_0.gguf size=17379988032
+device=CPH2767 build=CPH2767_17.0.2.300(EX01) kernel=6.12.69-android16-6-gb1d12d482d76-ab16966461-4k
+common=[--chatml -t 4 --ubatch 512 --moe-stream --cache-mb auto --io-threads 4 --overlap --dense-weights anon]
+setup base=[--cache-ceil-mb 4000]
+setup A=[--cache-ceil-mb 4000 --cpu-mask f0 --io-cpu-mask 0f]
+setup B=[--cpu-mask f0 --io-cpu-mask 0f --cache-floor-mb 1024 --cache-ceil-mb 5000]
+setup C=[--cpu-mask f0 --io-cpu-mask 0f --cache-floor-mb 1024 --cache-ceil-mb 5000 --expert-slru]
+setup full=[--cpu-mask f0 --io-cpu-mask 0f --cache-floor-mb 1024 --cache-ceil-mb 5000 --expert-slru --predict-prefetch --spec-adopt-selective]
+=== base_essay_rep1 22:37:33 batt=57% batt_temp=380 powered=[USBpowered:true,] wake_start=Awake mem_ready=3607MiB waited=120s foreign=[] BEFORE quiesce: stopped=143 cpu_busy_of_800=169 top3=system_server:50.0,com.android.systemui:22.0,com.coloros.video:14.0, wake=Awake status=0 cap0=1900800 cap6=1651200 hw0=3321600 hw6=3801600 shell_front_mC=38733 gate=timeout waited=30
+exit=0 AFTER batt=58% batt_temp=379 wake=Dozing status=0 cap0=1747200 cap6=1651200 hw0=3321600 hw6=3801600 shell_front_mC=39236 generation: 32 tokens, 0.331 s/token (3.019 tok/s) prefill: 34 tokens, 9.877 s (3.4 tok/s) | model load 32.956 s | TTFT 42.833 s moe-stream: read 14381.0 MiB (449.41 MiB/token), decode 0.331 s/token (compute 0.152 + cache mgmt 0.075 + flash I/O 0.610 s/token, 736 MiB/s) moe-cache: 43.8% hit, resident 2088.7 MiB, budget 2090 MiB (auto) moe-cache: 7727 evictions, 5141 re-reads (160.7/token) — bytes the cache had already paid for once moe-overlap: stall 0.105 s/token (flash reads overlapped with FFN compute) 

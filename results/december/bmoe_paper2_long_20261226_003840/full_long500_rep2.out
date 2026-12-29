@@ -1,0 +1,27 @@
+The French Revolution was a period of political and societal change in France that began with the Estates General of 1789 and ended with the Coup of 18 Brumaire on 9 November 1799. Many of the revolution's ideas are considered fundamental principles of liberal democracy, and its values remain central to modern French political discourse. It was caused by a combination of social, political, and economic factors which the existing regime proved unable to manage.  
+Financial crisis and widespread social distress led to the convocation of the Estates General in May 1789, its first meeting since 1614. The representatives of the Third Estate broke away and re-constituted themselves as a National Assembly in June. The Storming of the Bastille in Paris on 14 July led to a series of radical measures by the Assembly, including the abolition of feudalism, state control over the Catholic Church in France, and issuing the Declaration of the Rights of Man and of the Citizen. 
+The next three years were dominated by a struggle for political control. King Louis XVI's attempted flight to Varennes in June 1791 further discredited the monarchy, and military defeats after the outbreak of the French Revolutionary Wars in April 1792 led to the insurrection of 10 August 1792. As a result, the monarchy was replaced by the French First Republic in September, followed by the execution of Louis XVI himself in January 1793.
+After another revolt in June 1793, the constitution was suspended, and political power passed from the National Convention to the Committee of Public Safety, dominated by radical Jacobins led by Maximilien Robespierre. About 16,000 people were sentenced by the Revolutionary Tribunal and executed in the Reign of Terror, which ended in July 1794 with the Thermidorian Reaction. Weakened by external threats and internal opposition, the Committee of Public Safety was replaced in November 1795 by the Directory. Its instability ended in 1799 with the coup of 18 Brumaire and the establishment of the Consulate, with Napoleon Bonaparte as First Consul.
+
+
+== Causes ==
+
+The Revolution resulted from multiple long-term and short-term factors, culminating in a social, economic, financial and political crisis in the late 1780s.
+
+Using only the text above, write a detailed summary of its main points and explain how they connect.<think>
+Okay, I need to write a detailed summary of the French Revolution based on the provided text. Let me start by reading through the given information carefully.
+
+The user mentioned that the French Revolution started with the Estates General in 1789 and ended with the Coup of 18 Brumaire in 1799. The main causes were social, political, and economic factors that the existing regime couldn't handle. The financial crisis and social distress led to the Estates General being called in 1789, which hadn't met since 1614. The Third Estate broke away to form the National Assembly. The Storming of the Bastille in July 1789 was a key event, leading to radical measures like abolishing feudalism, state control over the Church, and the Declaration of the Rights of Man and of the Citizen.
+
+Then, the next three years were about political struggles. Louis XVI's failed escape in 1791 weakened the monarchy. Military defeats in the Revolutionary Wars led to the insurrection in August 1792, replacing the monarchy with the First Republic and the execution of Louis XVI in 1793. Another revolt in June 1793 led to the
+
+generation: 256 tokens, 0.160 s/token (6.231 tok/s)
+compute: 95.7% CPU occupancy (0.6142 cpu-s/token over 4 threads), 21.03 major faults/token
+prefill: 525 tokens, 32.321 s (16.2 tok/s) | model load 16.392 s | TTFT 48.713 s
+mode: expert streaming, cache auto, dense anon, overlap
+moe-stream: read 36115.2 MiB (141.07 MiB/token), decode 0.160 s/token (compute 0.105 + cache mgmt 0.025 + flash I/O 0.187 s/token, 755 MiB/s)
+moe-cache: 83.3% hit, resident 4773.0 MiB, budget 4775 MiB (auto)
+moe-cache: 18448 evictions, 15736 re-reads (61.5/token) — bytes the cache had already paid for once
+moe-overlap: stall 0.030 s/token (flash reads overlapped with FFN compute)
+moe-waits: drain 0.000 s/token (inside compute), adopt 0.001 s/token (inside mgmt)
+moe-prefetch: 7343.3 MiB speculative, 1633/2892 experts useful (56%) [stale-gate]

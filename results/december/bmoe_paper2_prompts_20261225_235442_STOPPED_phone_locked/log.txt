@@ -1,0 +1,9 @@
+REWAKE 23:54:43
+mode=prompts binary=bmoe-i8mm-0027 md5=3c8adf7119496f38a14229fa8673ec60 model=Qwen3-30B-A3B-Q4_0.gguf size=17379988032
+device=CPH2767 build=CPH2767_17.0.2.300(EX01) kernel=6.12.69-android16-6-gb1d12d482d76-ab16966461-4k
+common=[--chatml -t 4 --ubatch 512 --moe-stream --cache-mb auto --io-threads 4 --overlap --dense-weights anon]
+setup base=[--cache-ceil-mb 4000]
+setup A=[--cache-ceil-mb 4000 --cpu-mask f0 --io-cpu-mask 0f]
+setup B=[--cpu-mask f0 --io-cpu-mask 0f --cache-floor-mb 1024 --cache-ceil-mb 5000]
+setup C=[--cpu-mask f0 --io-cpu-mask 0f --cache-floor-mb 1024 --cache-ceil-mb 5000 --expert-slru]
+setup full=[--cpu-mask f0 --io-cpu-mask 0f --cache-floor-mb 1024 --cache-ceil-mb 5000 --expert-slru --predict-prefetch --spec-adopt-selective]

@@ -1,0 +1,1 @@
+A tank is filled by two pipes. The first pipe alone fills it in 6 hours and the second alone in 9 hours, while a drain empties the full tank in 12 hours. All three are opened together, and after 2 hours the drain is closed. Find the total time to fill the tank. Then prove that the sum of the first n odd numbers is n squared. Show every step.

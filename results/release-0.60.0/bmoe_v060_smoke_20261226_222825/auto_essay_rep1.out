@@ -1,0 +1,13 @@
+Write a long detailed essay about the history of computing including its origins its key milestones the people involved and the future directions of the field**The History of Computing: From Ancient Tools to the Digital Age**
+
+The history of computing is a remarkable journey that spans thousands of years, reflecting humanity's relentless pursuit of knowledge, efficiency, and innovation. From the earliest counting tools to the sophisticated artificial intelligence systems of today, computing has evolved in tandem with human civilization.
+
+generation: 64 tokens, 0.249 s/token (4.021 tok/s)
+plan: predicted 0.170 s/token, measured 0.249 (-32%); cache hits credited 81%, measured 84.5% in decode (74.7% with the prompt)
+compute: 36.9% CPU occupancy (0.3671 cpu-s/token over 4 threads), 18.55 major faults/token
+prefill: 38 tokens, 14.305 s (2.7 tok/s) | model load 3.274 s | TTFT 17.580 s
+mode: expert streaming, cache 4518 MiB, dense pinned
+moe-stream: read 9719.8 MiB (151.87 MiB/token), decode 0.249 s/token (compute 0.109 + cache mgmt 0.052 + flash I/O 0.088 s/token, 1730 MiB/s)
+moe-cache: 74.7% hit, resident 4516.7 MiB
+moe-cache: 4718 evictions, 3141 re-reads (49.1/token) — bytes the cache had already paid for once
+moe-cache: 673 experts dropped by the system under memory pressure

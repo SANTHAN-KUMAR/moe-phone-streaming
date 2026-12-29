@@ -1,0 +1,16 @@
+Write a long detailed essay about the history of computing including its origins its key milestones the people involved and the future directions of the field<think>
+Okay, I need to write a long detailed essay about the history of computing, including its origins, key milestones, the people involved, and future directions. Let me start by breaking down the question. The user wants a comprehensive overview, so I should make sure to cover all these aspects thoroughly.
+
+First, the origins of computing. I remember that early computing concepts date back to ancient times. Maybe start with the abacus? That's one of the earliest calculating tools. Then there's the Antikythera mechanism, which is an ancient Greek analog computer. I should mention those. Also, the development of number systems, like the Hindu-Arabic numerals, which were crucial for later computing.
+
+Next, key milestones. The 19th century had Charles Babbage and his difference and analytical engines. Ada Lovelace is important here as the first programmer. Then the 20th century: World War II and the development of early computers like the Z3, Colossus, ENIAC, and the concept of stored programs with von Neumann architecture. The transition from vacuum tubes to transistors, then integrated circuits. The rise of personal computers in the 70s and 80s with companies like Apple and IBM
+
+generation: 256 tokens, 0.225 s/token (4.442 tok/s)
+compute: 51.5% CPU occupancy (0.4640 cpu-s/token over 4 threads), 12.01 major faults/token
+prefill: 34 tokens, 6.132 s (5.5 tok/s) | model load 2.966 s | TTFT 9.098 s
+mode: expert streaming, cache auto, dense anon, overlap
+moe-stream: read 45405.3 MiB (177.36 MiB/token), decode 0.225 s/token (compute 0.108 + cache mgmt 0.056 + flash I/O 0.255 s/token, 696 MiB/s)
+moe-cache: 79.2% hit, resident 3937.3 MiB, budget 3937 MiB (auto)
+moe-cache: 18619 evictions, 15854 re-reads (61.9/token) — bytes the cache had already paid for once
+moe-cache: 1019 experts dropped by the system under memory pressure
+moe-overlap: stall 0.061 s/token (flash reads overlapped with FFN compute)

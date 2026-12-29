@@ -1,0 +1,16 @@
+Write a long detailed essay about the history of computing including its origins its key milestones the people involved and the future directions of the field<think>
+Okay, I need to write a long detailed essay about the history of computing, including its origins, key milestones, the people involved, and future directions. Let me start by breaking down the question. The user wants a comprehensive overview, so I should make sure to cover all these aspects thoroughly.
+
+First, the origins of computing. I remember that early computing concepts date back to ancient times. Maybe start with the abacus? That's one of the earliest calculating tools. Then there's the Antikythera mechanism, which is an ancient Greek analog computer. I should mention those. Also, the development of number systems, like the Hindu-Arabic numerals, which were crucial for later computing.
+
+Next, key milestones. The 19th century had Charles Babbage and his difference and analytical engines. Ada Lovelace is important here as the first programmer. Then the 20th century: World War II and the development of early computers like the Z3, Colossus, ENIAC, and the concept of stored programs with von Neumann architecture. The transition from vacuum tubes to transistors, then integrated circuits. The rise of personal computers in the 70s and 80s with companies like Apple and IBM
+
+generation: 256 tokens, 0.240 s/token (4.169 tok/s)
+plan: predicted 0.173 s/token, measured 0.240 (-28%); cache hits credited 88% from this model's routing, measured 85.8% in decode (83.0% with the prompt)
+compute: 40.4% CPU occupancy (0.3879 cpu-s/token over 4 threads), 12.71 major faults/token
+prefill: 34 tokens, 16.720 s (2.0 tok/s) | model load 3.339 s | TTFT 20.059 s
+mode: expert streaming, cache 4523 MiB, dense pinned
+moe-stream: read 35816.9 MiB (139.91 MiB/token), decode 0.240 s/token (compute 0.106 + cache mgmt 0.053 + flash I/O 0.082 s/token, 1713 MiB/s)
+moe-cache: 83.0% hit, resident 4520.8 MiB
+moe-cache: 14146 evictions, 11711 re-reads (45.7/token) — bytes the cache had already paid for once
+moe-cache: 1391 experts dropped by the system under memory pressure

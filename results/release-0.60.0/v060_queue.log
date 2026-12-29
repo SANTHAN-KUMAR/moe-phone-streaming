@@ -1,0 +1,6 @@
+2026-12-26T22:38:59 batt=58% queue: learn
+2026-12-26T22:50:40 batt=56% learn rc=0 good=3/3 prompt=[prefill: 34 tokens;]
+2026-12-27T00:01:11 batt=44% ab try=1 rc=0 
+2026-12-27T00:01:11 batt=44% v060 queue finished
+2026-12-27T00:33:12 batt=38% tuned try=1 rc=0 
+2026-12-27T00:33:12 batt=38% tuned finished
