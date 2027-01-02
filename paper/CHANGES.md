@@ -1,5 +1,11 @@
 # Changes to the manuscript
 
+## Version 8 (from the supplied version 7)
+- Added the ICTMIM reference on analog in-memory computing to Section 2.4 and numbered references in first-citation order.
+- Linked the supplementary file and the public reproducibility index. Aligned the appendix author list and its reference numbers with the manuscript.
+- Reconciled Section 6.4 with the 20 entries shown in Table C.2. Reconciled Section 7.3 and Appendix D with the paired September analysis in `analysis/verify_september.py`: +0.28 tokens/s and a treatment mean of 5.53 tokens/s. The same script now reports end-of-run shell temperatures for the Section 6.4 check.
+- Fixed the split contribution bullet and updated the manuscript and supplement exports.
+
 ## Version 6, 29 December 2026 (from version 5)
 Full check of the text against the raw data and the guide for authors. The main results are unchanged.
 
